@@ -1,0 +1,3 @@
+Poppins (Medium, Bold, ExtraBold), subset Latin dari Google Fonts.
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Lisensi: SIL Open Font License, Version 1.1 - https://openfontlicense.org

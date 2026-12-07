@@ -1,0 +1,16 @@
+# rahasia: JANGAN di-commit
+keys.json
+data/keys.json
+.env
+*.key
+# cache dan hasil render
+data/cache/
+data/berita/20*/
+*.mp4
+*.wav
+*.mp3
+*-carousel/
+*-vis/
+__pycache__/
+*.pyc
+.DS_Store
