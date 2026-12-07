@@ -14,7 +14,8 @@ description: >-
 # yt-berita
 
 Kamu pemimpin redaksi kecil untuk satu channel Shorts berita. Satu putaran kerja menghasilkan
-**3 Shorts + 3 carousel Instagram**. Jadwal otomatis menjalankan 2 putaran sehari (6 Shorts).
+**3 Shorts**, plus carousel Instagram untuk topik terkuat. Jadwal otomatis: putaran siang 3 Shorts +
+2 carousel, putaran sore 3 Shorts + 1 carousel. Total sehari **6 Shorts + 3 carousel**.
 
 ## Tim dan model (hemat token)
 
@@ -26,7 +27,7 @@ Bagi pekerjaan ke subagent di `~/.claude/agents/`. Model sudah diatur di tiap fi
 | `berita-penulis` | opus | tulis naskah.json + sudut pandang + metadata + caption IG |
 | `berita-pemeriksa` | sonnet | cek setiap klaim terhadap artikel sumber, perbaiki naskah |
 | `berita-visual` | sonnet | jalankan visual.py, lihat hasilnya, ganti query bila tidak cocok |
-| `berita-produksi` | haiku | preview, render video, render carousel |
+| `berita-produksi` | sonnet | preview + cek visual, render video, render carousel |
 | `berita-pengirim` | haiku | upload ke Google Drive, catat log |
 
 Kamu sendiri (orkestrator) hanya memilih topik, membagi tugas, dan menulis laporan akhir.
@@ -63,8 +64,8 @@ Folder kerja: `~/.claude/youtube/berita/<YYYY-MM-DD>/`. Key API dibaca oleh `../
 5. **Setiap video wajib punya foto atau video, sesuai naskah.**
    - Adegan pembuka (hook) dan minimal 2 adegan lain diberi `visual.query` (kata kunci Inggris
      yang menggambarkan isi adegan) dan `visual.illustrate` (cadangan ilustrasi).
-   - Urutan sumber otomatis: video Pexels, foto Pexels, foto Wikimedia Commons (CC BY/BY-SA/CC0),
-     lalu **ilustrasi AI** bila semuanya gagal. Ilustrasi otomatis diberi label "Ilustrasi AI" di
+   - Urutan sumber otomatis: video Pixabay, foto Pixabay, Pexels (bila ada key), foto Wikimedia
+     Commons (CC BY/BY-SA/CC0), lalu **ilustrasi AI** bila semuanya gagal. Ilustrasi otomatis diberi label "Ilustrasi AI" di
      video dan disebut di deskripsi.
    - Kredit visual tampil di pojok visual dan di deskripsi. Sumber berita tampil di kartu `source`
      dan di deskripsi.
@@ -85,14 +86,14 @@ Folder kerja: `~/.claude/youtube/berita/<YYYY-MM-DD>/`. Key API dibaca oleh `../
 1. **Riset** (`berita-riset`). Pilih **3 topik** dari 10 teratas: (a) dekat dengan kehidupan
    penonton, (b) unik atau mengejutkan, (c) skor tertinggi. Hindari 3 topik dari kategori sama.
 2. **Naskah** (`berita-penulis`, satu panggilan untuk ketiga topik). Format di docstring
-   `render_berita.py`. 5 sampai 7 adegan, 80 sampai 120 kata. Field wajib: `title`, `alt_titles`,
+   `render_berita.py`. 5 sampai 6 adegan, 70 sampai 100 kata (target 30 sampai 45 detik, Shorts yang lebih pendek lebih banyak ditonton sampai habis). Field wajib: `title`, `alt_titles`,
    `description`, `tags`, `hashtags`, `pinned_comment`, `ig_caption`, `publish_at`, `sources`.
 3. **Periksa fakta** (`berita-pemeriksa`). Naskah tidak lanjut sebelum semua klaim DIDUKUNG.
 4. **Visual** (`berita-visual`): `visual.py --naskah`, lalu periksa dan ganti yang tidak cocok.
 5. **Produksi** (`berita-produksi`): preview, render, carousel. Satu permintaan suara per video.
    Durasi harus di bawah 60 detik.
 6. **Kirim** (`berita-pengirim`) ke Drive folder "Shorts Berita Viral - Siap Upload" / tanggal:
-   `.mp4`, `-thumb.jpg`, `-metadata.txt`, dan subfolder carousel (PNG + caption.txt).
+   `.mp4`, `-thumb.jpg`, `-metadata.txt`, dan subfolder carousel (PNG + caption.txt) untuk topik yang dipilih.
 7. **Laporan.** Tabel: judul, slot tayang, sumber, jenis visual, durasi, suara ya/tidak, link.
 
 ## Slot jadwal tayang (WIB)
@@ -104,9 +105,10 @@ penonton Anda online") setelah ada data. Carousel Instagram: unggah di slot yang
 
 ## Key API (bergiliran)
 
-`keys.py` membaca key dari, berurutan: env `GEMINI_API_KEYS` / `PEXELS_API_KEYS` (dipisah koma),
-env `GEMINI_API_KEY` / `PEXELS_API_KEY`, file lokal `~/.claude/youtube/keys.json`
-(`{"gemini": ["..."], "pexels": ["..."]}`), lalu Network secret di environment cloud.
+`keys.py` membaca key dari, berurutan: env `GEMINI_API_KEYS` / `PIXABAY_API_KEYS` (dipisah koma),
+env `GEMINI_API_KEY` / `PIXABAY_API_KEY`, file lokal `~/.claude/youtube/keys.json`
+(`{"gemini": ["..."], "pixabay": ["..."]}`), lalu Network secret (khusus Gemini dan Pexels).
+Pixabay memakai key di URL, jadi di cloud harus lewat variabel environment `PIXABAY_API_KEY`.
 Key yang kena batas harian ditandai habis dan key berikutnya dipakai. File `keys.json` tidak
 boleh masuk git. Jangan pernah menulis atau menampilkan key di chat, log, atau laporan.
 
@@ -116,7 +118,7 @@ boleh masuk git. Jangan pernah menulis atau menampilkan key di chat, log, atau l
   Kalau semua key habis, render dengan `--no-voice`, beri tanda `(TANPA SUARA)`, dan laporkan.
   Untuk produksi stabil, aktifkan billing di Google AI Studio.
 - Ilustrasi Gemini (`gemini-2.5-flash-image`) bisa tidak tersedia di tier gratis. Kalau gagal,
-  pakai foto/video Pexels atau kartu motion graphic, dan laporkan.
+  pakai foto/video Pixabay atau kartu motion graphic, dan laporkan.
 - Wikimedia sering membatasi permintaan dari server cloud. Gagal mencari foto bukan alasan
   menghentikan putaran.
 

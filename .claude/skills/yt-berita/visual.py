@@ -7,15 +7,16 @@
     python3 visual.py --naskah naskah.json     # isi visual SEMUA adegan yang punya "query"/"illustrate"
 
 Urutan sumber (berhenti di yang pertama berhasil):
-  1. Pexels video (kind=video atau auto)     lisensi Pexels: gratis, boleh komersial
-  2. Pexels foto                              lisensi Pexels
-  3. Wikimedia Commons foto                   CC BY / CC BY-SA / CC0 / public domain (NC & ND dibuang)
-  4. Ilustrasi AI Gemini (--illustrate)       diberi label "Ilustrasi AI" di video
+  1. Pixabay video (kind=video atau auto)    Pixabay Content License: gratis, boleh komersial
+  2. Pixabay foto                             Pixabay Content License
+  3. Pexels video / foto (bila ada key)       lisensi Pexels
+  4. Wikimedia Commons foto                   CC BY / CC BY-SA / CC0 / public domain (NC & ND dibuang)
+  5. Ilustrasi AI Gemini (--illustrate)       diberi label "Ilustrasi AI" di video
 
 Hasil: <out>/visual.(mp4|jpg|png) + <out>/visual.json berisi type, file, credit, source, label.
 TIDAK mengambil foto/video dari situs berita atau media sosial: mencantumkan sumber bukan izin.
 
-Key: PEXELS_API_KEY(S) / GEMINI_API_KEY(S) atau ~/.claude/youtube/keys.json, atau Network secret.
+Key: PIXABAY_API_KEY(S) / PEXELS_API_KEY(S) / GEMINI_API_KEY(S) atau ~/.claude/youtube/keys.json, atau Network secret.
 """
 import base64, html, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -39,6 +40,36 @@ def req(url, headers=None, data=None, binary=False, tries=3):
             raise
 
 def strip(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+# ---------- Pixabay ----------
+def pixabay(query, kind):
+    """Key Pixabay dikirim di URL, jadi wajib dari env/keys.json. Tanpa key: lewati."""
+    q = query[:100]
+    for key in K.usable("pixabay"):
+        try:
+            if kind == "video":
+                d = json.loads(req("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+                    {"key": key, "q": q, "safesearch": "true", "per_page": 15, "lang": "en"})))
+                for v in d.get("hits", []):
+                    if not (4 <= v.get("duration", 0) <= 60): continue
+                    vs = v.get("videos", {})
+                    f = next((vs[k] for k in ("medium", "large", "small") if vs.get(k, {}).get("url") and (vs[k].get("height") or 0) >= 540), None)
+                    if f:
+                        return {"type": "video", "url": f["url"], "credit": f"Video: {v.get('user', 'Pixabay')} / Pixabay",
+                                "source": v.get("pageURL"), "license": "Pixabay Content License"}
+            else:
+                d = json.loads(req("https://pixabay.com/api/?" + urllib.parse.urlencode(
+                    {"key": key, "q": q, "image_type": "photo", "orientation": "horizontal", "safesearch": "true",
+                     "per_page": 15, "min_width": 1000, "lang": "en"})))
+                for p in d.get("hits", []):
+                    return {"type": "photo", "url": p.get("largeImageURL") or p["webformatURL"],
+                            "credit": f"Foto: {p.get('user', 'Pixabay')} / Pixabay", "source": p.get("pageURL"),
+                            "license": "Pixabay Content License"}
+            return None
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 401, 403, 429): K.mark_exhausted("pixabay", key, 3600 if e.code == 429 else 86400); continue
+            raise
+    return None
 
 # ---------- Pexels ----------
 def pexels(query, kind):
@@ -111,8 +142,11 @@ def fetch(found, out):
 def find(q, kind, out, ill):
     os.makedirs(out, exist_ok=True); res = None; log = []
     if q:
-        steps = ([("Pexels video", lambda: pexels(q, "video"))] if kind in ("auto", "video") else []) + \
-                ([("Pexels foto", lambda: pexels(q, "photo")), ("Wikimedia", lambda: wikimedia(q))] if kind in ("auto", "photo") else [])
+        vid = kind in ("auto", "video"); pho = kind in ("auto", "photo")
+        steps = ([("Pixabay video", lambda: pixabay(q, "video"))] if vid else []) + \
+                ([("Pixabay foto", lambda: pixabay(q, "photo"))] if pho else []) + \
+                ([("Pexels video", lambda: pexels(q, "video"))] if vid else []) + \
+                ([("Pexels foto", lambda: pexels(q, "photo")), ("Wikimedia", lambda: wikimedia(q))] if pho else [])
         for name, fn in steps:
             try:
                 r = fn()

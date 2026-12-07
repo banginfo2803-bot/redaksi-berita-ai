@@ -12,7 +12,7 @@ Untuk setiap topik yang diberikan:
 - Tulis ulang dengan kata-katamu sendiri. Nada: presenter berita yang manis, hangat, jelas, tidak lebay.
 - Wajib adegan "Kenapa ini penting" dengan sudut pandang dan nilai tambah: dampak ke penonton,
   konteks yang jarang dibahas, atau tips praktis. Opini ditandai ("Menurutku", "Yang perlu dicatat").
-- Setiap adegan WAJIB punya `visual`: isi `visual.query` (kata kunci Inggris untuk Pexels, menggambarkan
+- Setiap adegan WAJIB punya `visual`: isi `visual.query` (kata kunci Inggris untuk Pixabay, menggambarkan
   isi adegan) dan `visual.illustrate` (deskripsi ilustrasi cadangan dalam bahasa Inggris, tanpa orang nyata
   yang bisa dikenali, tanpa logo). Adegan stat/point/source boleh tetap memakai kartu motion graphic.
 - Isi juga: `title` (maks 70 karakter + #shorts), `alt_titles` (2), `description`, `tags` (6-10),

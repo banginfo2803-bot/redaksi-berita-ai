@@ -15,7 +15,7 @@ Ini memasang skill dan agent ke `~/.claude` dan menautkan `~/.claude/youtube` ke
 1. Jalankan `bash setup.sh`.
 2. Di Google Drive, cari file `redaksi-terpakai.txt` di folder "Shorts Berita Viral - Siap Upload".
    Kalau ada, salin isinya ke `data/berita/terpakai.txt` supaya topik lama tidak diulang.
-3. Pakai skill `yt-berita` dan jalankan satu putaran (3 Shorts + 3 carousel) memakai subagent
+3. Pakai skill `yt-berita` dan jalankan satu putaran (3 Shorts + carousel sesuai jumlah di prompt jadwal) memakai subagent
    `berita-*` sesuai tabel di SKILL.md. Model tiap subagent sudah diatur, jangan dikerjakan sendiri.
 4. Setelah upload, perbarui `redaksi-terpakai.txt` di Drive (buat bila belum ada) dengan isi
    terbaru `data/berita/terpakai.txt`, dan tambahkan ringkasan putaran ke `redaksi-log.md` di Drive.

@@ -1,12 +1,12 @@
-"""keys.py - daftar API key dengan cadangan otomatis (failover) untuk Gemini dan Pexels.
+"""keys.py - daftar API key dengan cadangan otomatis (failover) untuk Gemini, Pixabay, dan Pexels.
 
 Sumber key, urut prioritas:
-  1. variabel lingkungan GEMINI_API_KEYS / PEXELS_API_KEYS (dipisah koma)
-  2. variabel GEMINI_API_KEY / PEXELS_API_KEY (satu key)
-  3. file ~/.claude/youtube/keys.json  {"gemini": ["key1", "key2"], "pexels": ["key1"]}
+  1. variabel lingkungan GEMINI_API_KEYS / PIXABAY_API_KEYS / PEXELS_API_KEYS (dipisah koma)
+  2. variabel GEMINI_API_KEY / PIXABAY_API_KEY / PEXELS_API_KEY (satu key)
+  3. file ~/.claude/youtube/keys.json  {"gemini": ["key1", "key2"], "pixabay": ["key1"]}
      (khusus di komputer sendiri. JANGAN di-commit ke GitHub)
-  4. tidak ada key: kirim placeholder, dan proxy session cloud Claude menyisipkan key dari
-     Network secret environment.
+  4. tidak ada key: Gemini/Pexels kirim placeholder dan proxy cloud menyisipkan key dari Network secret.
+     Pixabay memakai key di URL (?key=), jadi Network secret tidak bisa dipakai. Wajib env PIXABAY_API_KEY.
 Key yang kena batas harian ditandai habis sampai besok, lalu key berikutnya dipakai.
 """
 import json, os, time
@@ -20,7 +20,7 @@ def keys(service):
     if not ks and os.path.exists(FILE):
         try: ks = [k for k in json.load(open(FILE)).get(service, []) if k]
         except Exception: ks = []
-    return ks or ["via-proxy"]
+    return ks or (["via-proxy"] if service in ("gemini", "pexels") else [])
 
 def _state():
     try: return json.load(open(STATE))

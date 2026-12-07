@@ -14,7 +14,7 @@ dan kirim semua ke Google Drive. **Kamu yang mengunggah.**
 | berita-penulis | Opus | naskah, sudut pandang, judul, deskripsi, caption |
 | berita-pemeriksa | Sonnet | cek fakta |
 | berita-visual | Sonnet | cari video/foto/ilustrasi yang cocok |
-| berita-produksi | Haiku | render video dan carousel |
+| berita-produksi | Sonnet | render + cek visual video dan carousel |
 | berita-pengirim | Haiku | upload ke Google Drive |
 
 Skill lain (`yt-viral`, `yt-package`, `yt-seo`, dll.) tetap tersedia lewat `yt-karyawan`.
@@ -36,10 +36,10 @@ Satu key cukup, beberapa key dipakai bergiliran saat satu habis kuota harian.
 **Di komputer sendiri:** buat `data/keys.json` (sudah di-.gitignore, tidak ikut ke GitHub):
 
 ```json
-{"gemini": ["KEY_GEMINI_1", "KEY_GEMINI_2"], "pexels": ["KEY_PEXELS_1"]}
+{"gemini": ["KEY_GEMINI_1", "KEY_GEMINI_2"], "pixabay": ["KEY_PIXABAY_1"]}
 ```
 
-atau variabel lingkungan `GEMINI_API_KEYS="k1,k2"` dan `PEXELS_API_KEYS="k1"`.
+atau variabel lingkungan `GEMINI_API_KEYS="k1,k2"` dan `PIXABAY_API_KEYS="k1"`.
 
 **Di Claude Code cloud (jadwal otomatis):** simpan sebagai Network secret di pengaturan environment
 (Settings > Environment > Network secrets > Tambahkan rahasia):
@@ -47,12 +47,14 @@ atau variabel lingkungan `GEMINI_API_KEYS="k1,k2"` dan `PEXELS_API_KEYS="k1"`.
 | Layanan | Host | Header | Awalan |
 |---|---|---|---|
 | Gemini (suara + ilustrasi) | generativelanguage.googleapis.com | x-goog-api-key | kosong |
-| Pexels (video & foto) | api.pexels.com | Authorization | kosong |
+
+Pixabay **tidak bisa** lewat Network secret (key-nya dikirim di URL). Isi di bagian **Environment variables**
+environment: `PIXABAY_API_KEY=keykamu`.
 
 Network secret hanya memuat **satu key per host**. Rotasi beberapa key hanya jalan lewat `keys.json`
 atau env (di komputer sendiri).
 
-Key gratis: Gemini di aistudio.google.com/apikey, Pexels di pexels.com/api (daftar, isi alasan, key langsung muncul).
+Key gratis: Gemini di aistudio.google.com/apikey, Pixabay di pixabay.com/api/docs (login, key tampil di bagian Parameters).
 
 ## Batasan yang perlu diketahui
 

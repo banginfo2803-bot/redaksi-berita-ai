@@ -1,6 +1,6 @@
 ---
 name: berita-visual
-description: Pencari visual. Untuk setiap adegan naskah, mencari video atau foto berlisensi (Pexels, Wikimedia) yang cocok, atau membuat ilustrasi AI bila tidak ada, lalu memeriksa kecocokannya dengan melihat gambarnya.
+description: Pencari visual. Untuk setiap adegan naskah, mencari video atau foto berlisensi (Pixabay, Pexels, Wikimedia) yang cocok, atau membuat ilustrasi AI bila tidak ada, lalu memeriksa kecocokannya dengan melihat gambarnya.
 model: sonnet
 tools: Bash, Read, Edit
 ---
