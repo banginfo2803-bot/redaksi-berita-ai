@@ -11,7 +11,7 @@ Profil suara dibaca dari ~/.claude/youtube/suara.json bila ada:
 Keluaran: WAV PCM 16-bit mono 24 kHz. Hasil disimpan di cache, jadi baris yang sama
 tidak meminta ulang ke API (hemat kuota).
 """
-import base64, hashlib, json, os, ssl, sys, time, urllib.error, urllib.request, wave
+import re, base64, hashlib, json, os, ssl, sys, time, urllib.error, urllib.request, wave
 
 PROFILE = os.path.expanduser("~/.claude/youtube/suara.json")
 CACHE = os.path.expanduser("~/.claude/youtube/cache/tts")
@@ -60,11 +60,13 @@ def synth(text, out, voice=None, style=None, model=None, retries=6, nocache=Fals
                     data = _post(model, body, key); break
                 except urllib.error.HTTPError as e:
                     msg = e.read().decode(errors="replace")[:600]
-                    low = msg.lower(); daily = e.code == 429 and ("per day" in low or "perday" in low or "free_tier" in low)
+                    low = msg.lower(); minute = e.code == 429 and ("per minute" in low or "perminute" in low)
+                    daily = e.code == 429 and not minute and ("per day" in low or "perday" in low or "free_tier" in low)
                     if daily:
                         K.mark_exhausted("gemini", key); sys.stderr.write("  [tts] kuota harian key ini habis, coba key berikutnya\n"); break
                     if e.code in (429, 500, 503) and i < retries - 1:
-                        wait = 20 * (i + 1)
+                        m = re.search(r"retry in ([0-9.]+)s", low)
+                        wait = (int(float(m.group(1))) + 3) if m else 20 * (i + 1)
                         sys.stderr.write(f"  [tts] {e.code}, tunggu {wait} dtk lalu coba lagi\n"); time.sleep(wait); continue
                     if e.code == 400 and ("api key not valid" in low or "api_key_invalid" in low):
                         K.mark_exhausted("gemini", key, 7 * 86400); sys.stderr.write("  [tts] key tidak valid, dilewati, coba key berikutnya\n"); break
