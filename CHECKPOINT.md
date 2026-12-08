@@ -50,7 +50,9 @@ Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita
 ## Tiga kuis foto A/B baru (camilan-1, tempat-1, hewan-1)
 - Topik diambil dari pola video terlaris @tipspintar (permen 365 rb tayangan, kota 43 rb, hewan). Isi dan foto dibuat sendiri. Foto Pixabay di `data/kuis/img/<slug>/`, metadata di `data/kuis/<slug>-metadata.md`.
 - Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/<slug>.json --shorts 4` (tiap video sekitar 9 baris suara).
-- STATUS: spesifikasi dan metadata siap. Video BELUM jadi karena kuota harian Gemini TTS gratis (10 permintaan per model per hari) habis di semua model (2.5 flash, 3.1, 3.8, 3.8 lite). Kuota reset sekitar 15 jam setelah 08 Des 2026 17:50 UTC.
+- SELESAI (8 Des 2026): ketiga video dirender dengan suara, diperiksa frame dan audio, diunggah ke Drive (folder 'Kuis ... (foto A-B)') dan email ringkasan terkirim. Camilan sempat salah pasangan foto/kunci soal 3 dan 4 lalu dibetulkan sebelum diunggah.
+- Pelajaran: selalu cek frame reveal tiap soal (foto benar vs kunci). Indeks foto dari kontak sheet mudah tertukar.
+- Suara: Network secret Gemini dengan header kustom `x-goog-api-key` (bukan Authorization) di environment 'redaksi-berita-ai' bekerja untuk satu key. Kuota gratis 10 permintaan per model per hari, jadi satu video per model: 2.5 flash, 3.1 flash preview, 3.8 flash, 3.8 flash lite.
 - Model 3.x membacakan kalimat petunjuk gaya, jadi `shorts_kuis.py` memakai tag pendek `[excited, fast, playful]` untuk model "gemini-3...". `tts.py` kini menunggu batas per menit (3 per menit) alih-alih menandai key habis.
-- `~/.claude/youtube/suara.json` (salinan lokal) dan `data/suara.json` harus sama. Model sekarang gemini-3.1-flash-tts-preview.
+- `~/.claude/youtube/suara.json` (salinan lokal) dan `data/suara.json` harus sama. Model default dikembalikan ke gemini-2.5-flash-preview-tts.
 - Agar bisa lebih dari 10 baris per hari: tambahkan beberapa key Gemini ke variabel GEMINI_API_KEYS (dipisah koma), atau aktifkan billing. Jangan lewat Network secrets.
