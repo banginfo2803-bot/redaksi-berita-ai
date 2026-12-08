@@ -153,25 +153,25 @@
   },
   {
    "title": "Mana [Gummy Bear?]",
-   "img_a": "img/camilan-1/q3a.jpg",
-   "img_b": "img/camilan-1/q3b.jpg",
+   "img_a": "img/camilan-1/q3b.jpg",
+   "img_b": "img/camilan-1/q4b.jpg",
    "answer": "a",
    "a": "Gummy Bear",
    "level": "Sulit",
    "cd": 3,
-   "say_q": "Soal tiga, mulai susah nih! Dua duanya permen kenyal, tapi mana yang gummy bear?",
-   "say_a": "Gummy beaaar! Yang atas! Yang bawah itu bentuknya cacing!"
+   "say_q": "Soal tiga, mulai susah nih! Dua duanya permen kecil, tapi mana yang gummy bear?",
+   "say_a": "Gummy beaar! Yang atas! Yang bawah itu jelly bean!"
   },
   {
-   "title": "Mana [Jelly Bean?]",
-   "img_a": "img/camilan-1/q4a.jpg",
-   "img_b": "img/camilan-1/q4b.jpg",
-   "answer": "b",
-   "a": "Jelly Bean",
+   "title": "Mana [Gummy Worm?]",
+   "img_a": "img/camilan-1/q3a.jpg",
+   "img_b": "img/camilan-1/q4a.jpg",
+   "answer": "a",
+   "a": "Gummy Worm",
    "level": "Taruhan",
    "cd": 4,
-   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang jelly bean? Berani jawab?",
-   "say_a": "Jelly beaaan! Yang bawah! Kalau kamu benar, kamu hebat banget!",
+   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang gummy worm, si permen cacing? Berani jawab?",
+   "say_a": "Gummy woorm! Yang atas! Kalau kamu benar, kamu hebat banget!",
    "taruhan": true
   }
  ],

@@ -6,7 +6,7 @@
 3. Cuma Sedikit yang Benar Soal Terakhir! Kuis Camilan Manis A atau B #Shorts
 
 ## Deskripsi
-Mana yang benar, A atau B? 4 soal tebak camilan manis dari level Mudah sampai Taruhan: lolipop, permen kapas, gummy bear, dan jelly bean.
+Mana yang benar, A atau B? 4 soal tebak camilan manis dari level Mudah sampai Taruhan: lolipop, permen kapas, gummy bear, dan gummy worm.
 Tulis skormu (0 sampai 4) di kolom komentar, terus tantang temanmu!
 
 Level di video ini: Mudah, Sedang, Sulit, dan Soal Taruhan.
@@ -18,7 +18,7 @@ Suara narasi dibuat dengan AI (Gemini TTS). Efek suara dan musik latar dibuat se
 #Shorts #KuisPermen #TebakPermen #KuisIndonesia #TebakGambar #KuisSeru
 
 ## Tag
-kuis camilan, tebak permen, kuis permen, tebak gambar permen, kuis indonesia, tebak A atau B, kuis shorts, lolipop, permen kapas, gummy bear, jelly bean
+kuis camilan, tebak permen, kuis permen, tebak gambar permen, kuis indonesia, tebak A atau B, kuis shorts, lolipop, permen kapas, gummy bear, gummy worm
 
 ## Komentar sematan
 Kamu bener berapa dari 4 soal? Tulis skormu di sini!
