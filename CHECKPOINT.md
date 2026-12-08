@@ -1,4 +1,4 @@
-# Checkpoint redaksi (diperbarui 2026-12-08, malam)
+# Checkpoint redaksi (diperbarui 2026-12-08, malam, putaran ke-3)
 
 Pegang berkas ini kalau mau lanjut di desktop. Setiap selesai satu tahap kerja, berkas ini diperbarui dan di-push.
 
@@ -8,6 +8,9 @@ Pegang berkas ini kalau mau lanjut di desktop. Setiap selesai satu tahap kerja, 
 - Gaya topik dan judul ditiru dari @bangmilenz (data/channel.md, agents/berita-penulis.md). Skor riset diberi bonus kisah manusia.
 - Hasil di Drive: folder "Shorts Berita Viral - Siap Upload" (2026-12-08 = 6 video revisi, "2026-12-09 gaya baru" = 3 video baru + 3 carousel).
 - Jadwal otomatis (dibuat di UI claude.ai, tidak bisa diubah agen): Siang 07:45 dan Sore 13:45 Asia/Bangkok.
+
+- Putaran 3 ("seru"): trulek jawa punah, rupiah Rp18.400, BBM subsidi. Folder Drive "2026-12-10 seru". Hook sudah terbaca sejak detik pertama (render_berita.py, scene pertama).
+- Topik teratas channel referensi (medali emas siswi, singa buta, Saidin Samsat, DPR pidana orang tua) TIDAK bisa diverifikasi dari 2 media besar lewat sandbox, jadi dipakai kategori setara dari berita hari ini. Kalau mau topik persis itu, beri tautan artikel dari 2 media.
 
 ## Belum selesai atau perlu keputusanmu
 1. Key Gemini nomor 1 invalid. Hapus dari env `GEMINI_API_KEYS`. Key 2 sampai 6 valid.
