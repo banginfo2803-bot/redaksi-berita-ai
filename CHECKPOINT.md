@@ -44,4 +44,5 @@ Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita
 - Format baru meniru POLA channel referensi: dua foto bertumpuk (A atas, B bawah), bar waktu, foto salah memudar, foto benar hijau + konfeti. Tanpa emoji.
 - `shorts_kuis.py` (layout), `gen_assets.py` (SFX + musik latar buatan sendiri, mp3 di `data/assets`), foto Pixabay di `data/kuis/img/makanan-1` (kredit di credits.json).
 - Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/makanan-1.json --shorts 4`
-- BLOKIR: suara. Network secret Gemini yang disimpan lewat form memakai header Authorization, padahal Gemini butuh x-goog-api-key, sehingga SEMUA key Gemini kena 401. Hapus secret "Gemini API key cadangan (TTS)" di pengaturan environment, lalu key lama (env GEMINI_API_KEYS) dipakai lagi. Kuota harian key lama tadi habis, jadi tambahkan key baru ke variabel GEMINI_API_KEYS (dipisah koma), bukan ke Network secrets.
+- SELESAI: render dengan suara 76 dtk (soal 1 muncul di 0,2 dtk, tanpa hening >1 dtk), sudah di Drive folder "Kuis Foto A-B (suara + sfx)".
+- Catatan: Network secret Gemini berheader Authorization membuat semua key kena 401. Jangan simpan key Gemini lewat Network secrets, taruh di variabel GEMINI_API_KEYS. Sesi ini dipindah ke environment "redaksi-berita-ai" tanpa secret itu. Secret lama di environment Default sebaiknya dihapus.
