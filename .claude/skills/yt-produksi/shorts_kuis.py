@@ -21,6 +21,9 @@ STYLE_A = ("Say this with an explosive happy celebration, like announcing a winn
            "bright and loud but never shouting:")
 STYLE_TARUHAN = ("Say this in a dramatic, teasing game show voice. Start slow and suspenseful, then rise with excitement:")
 STYLE_OUT = ("Say this warmly and energetically, like a friendly host inviting viewers to comment. Quick, cheerful, smiling:")
+# Model TTS generasi 3.x membacakan kalimat petunjuk panjang dengan lantang. Untuk model itu pakai tag pendek.
+TAGS = {STYLE_Q: "[excited, fast, playful]", STYLE_A: "[joyful, celebrating, energetic]",
+        STYLE_TARUHAN: "[dramatic, suspenseful, then excited]", STYLE_OUT: "[warm, cheerful, quick]"}
 
 LEVEL_COL = {"Mudah": "#F5A623", "Sedang": "#F2620C", "Sulit": "#D93A1F", "Taruhan": "#B3122E"}
 ORANGE = (242, 98, 12, 255); GREEN = (34, 180, 90, 255); CREAM = (255, 249, 242, 255)
@@ -42,6 +45,7 @@ def build(R, q, W, H, voice, base_dir=None):
 
     def say(text, style):
         if not voice or not text: return None
+        if "gemini-3" in tts.profile().get("model", ""): style = TAGS.get(style, style)
         tts.synth(text, tmp, style=style)
         return R._trim(R.load_audio(tmp))
 

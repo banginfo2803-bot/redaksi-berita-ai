@@ -1,5 +1,5 @@
 {
-  "model": "gemini-3.8-flash-tts",
+  "model": "gemini-3.8-flash-lite-tts",
   "voice": "Leda",
   "style": "Read aloud in Indonesian as a lively, upbeat young female quiz show host. Bright, playful and energetic, quick crisp pace with no long pauses. Rising curious tone on questions, cheerful celebratory tone when revealing answers. Smiling voice, never shouting:"
 }
