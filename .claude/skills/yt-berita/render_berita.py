@@ -206,11 +206,12 @@ def scene(n, sc, idx, total, narr, first=False, last=False):
     lab = n.get("label", "TERKINI") if first else f"{idx}/{total}"
     els.append(R.El(R.pill_img(lab, 26, R.rgb(R.THEME["warn"] if first else R.THEME["pill"]), (255, 255, 255, 255),
                                dot=(255, 255, 255, 255) if first else None), W / 2, 200, 0.1, kind="pop"))
-    t = 0.2
+    t = 0.0 if first else 0.2   # hook: teks sudah muncul sejak detik pertama
+    s1, s2 = (0.03, 0.06) if first else (0.08, 0.13)
     if sc.get("small"):
-        a, t = R.words_line(sc["small"], "medium", 46, R.THEME["soft"], 300, W, 0.2, stagger=0.08); els += a
+        a, t = R.words_line(sc["small"], "medium", 46, R.THEME["soft"], 300, W, t, stagger=s1); els += a
     if sc.get("big"):
-        b, t = R.words_line(sc["big"], "black", 96 if len(sc["big"]) < 22 else 80, R.THEME["ink"], 400, W, t, stagger=0.13, twotone=True, max_w=W * 0.92); els += b
+        b, t = R.words_line(sc["big"], "black", 96 if len(sc["big"]) < 22 else 80, R.THEME["ink"], 400, W, t, stagger=s2, twotone=True, max_w=W * 0.92); els += b
     ve, vev = visual_els(sc.get("visual", {}), t + 0.1, 900); els += ve; events += vev
     v0 = 0.08; vd = len(narr) / R.SR if narr is not None else max(3.0, len(sc.get("say", "")) / 15)
     if narr is not None: events.append((v0, "voice", narr, 1.0))
