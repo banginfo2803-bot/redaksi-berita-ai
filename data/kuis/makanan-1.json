@@ -164,7 +164,7 @@
   },
   {
    "title": "Mana [Es Cendol?]",
-   "img_a": "img/makanan-1/esmangga.jpg",
+   "img_a": "img/makanan-1/esjeruk.jpg",
    "img_b": "img/makanan-1/cendol.jpg",
    "answer": "b",
    "a": "Es Cendol",
@@ -213,9 +213,9 @@
    "source": "https://pixabay.com/photos/cendol-dessert-cold-ice-singapore-837368/",
    "license": "Pixabay Content License"
   },
-  "esmangga": {
-   "credit": "Foto: sharonang / Pixabay",
-   "source": "https://pixabay.com/photos/cendol-chendol-sugar-gula-melaka-259753/",
+  "esjeruk": {
+   "credit": "Foto: stevepb / Pixabay",
+   "source": "https://pixabay.com/photos/fresh-orange-juice-squeezed-1614822/",
    "license": "Pixabay Content License"
   }
  }
