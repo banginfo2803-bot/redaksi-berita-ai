@@ -1,0 +1,222 @@
+{
+ "title": "Kuis Tebak Hewan",
+ "hello": "Halo, teman-teman!",
+ "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
+ "badge": "Kuis Tebak Hewan",
+ "badge_emoji": null,
+ "cover": "🍢 + 🐔 = ❓",
+ "prompt_small": "Gabungan emoji ini jadi",
+ "prompt_big": "Makanan [Apa?]",
+ "outro_small": "Kamu bener berapa",
+ "outro_big": "Soal [Nih?]",
+ "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
+ "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
+ "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
+ "shorts_outro": "Kamu bener berapa soal? Tulis skormu di komentar, terus tantang temanmu!",
+ "countdown": 4,
+ "lines": {
+  "question": "Soal nomor {n}.",
+  "answer": "Jawabannya, {a}!"
+ },
+ "thumb": {
+  "emoji": "🍢 + 🐔 = ❓",
+  "text": "Tebak [Makanan?]"
+ },
+ "theme": {
+  "bg_top": "#FFF9F2",
+  "bg_bottom": "#FFE8D0",
+  "grid": "#F8E2CC",
+  "ink": "#1B1209",
+  "soft": "#7A5C45",
+  "blue1": "#F2620C",
+  "blue2": "#FFB27A",
+  "pill": "#F2620C",
+  "warn": "#E11D48",
+  "yellow": "#FFC83D",
+  "sph1": "#FFC38A",
+  "sph2": "#F2620C",
+  "glow": [
+   255,
+   170,
+   90
+  ]
+ },
+ "levels": [
+  {
+   "name": "Mudah",
+   "kicker": "Pemanasan dulu,",
+   "say": "Level mudah! Pemanasan dulu ya.",
+   "questions": [
+    {
+     "q": "🐟 + 🔥",
+     "a": "Ikan Bakar",
+     "hint": "Lauk"
+    },
+    {
+     "q": "🍌 + 🍳",
+     "a": "Pisang Goreng",
+     "hint": "Jajanan",
+     "shorts": true
+    },
+    {
+     "q": "🍢 + 🐔",
+     "a": "Sate Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🧊 + 🍵",
+     "a": "Es Teh",
+     "hint": "Minuman"
+    }
+   ]
+  },
+  {
+   "name": "Sedang",
+   "kicker": "Mulai seru,",
+   "say": "Level sedang! Mulai seru nih.",
+   "questions": [
+    {
+     "q": "🍲 + 🐔",
+     "a": "Soto Ayam",
+     "hint": "Berkuah"
+    },
+    {
+     "q": "🥗 + 🥜",
+     "a": "Gado-gado",
+     "hint": "Sayuran",
+     "shorts": true
+    },
+    {
+     "q": "🍜 + 🐔",
+     "a": "Mie Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🥚 + 🌶️",
+     "a": "Telur Balado",
+     "hint": "Lauk pedas"
+    }
+   ]
+  },
+  {
+   "name": "Sulit",
+   "kicker": "Yang ini bikin mikir,",
+   "say": "Level sulit! Yang ini bikin mikir.",
+   "questions": [
+    {
+     "q": "⚽ + 🍲",
+     "a": "Bakso",
+     "hint": "Berkuah",
+     "shorts": true
+    },
+    {
+     "q": "🍚 + 🟡",
+     "a": "Nasi Kuning",
+     "hint": "Makanan hajatan"
+    },
+    {
+     "q": "🧊 + 🥥",
+     "a": "Es Kelapa Muda",
+     "hint": "Minuman"
+    },
+    {
+     "q": "🥞 + 🍫",
+     "a": "Martabak Manis",
+     "hint": "Jajanan malam",
+     "shorts": true
+    }
+   ]
+  }
+ ],
+ "shorts_items": [
+  {
+   "title": "Mana yang [Jerapah?]",
+   "img_a": "img/hewan-1/q1a.jpg",
+   "img_b": "img/hewan-1/q1b.jpg",
+   "answer": "a",
+   "a": "Jerapah",
+   "level": "Mudah",
+   "cd": 3,
+   "say_q": "Soal satu, level gampang! Mana yang jerapah? Atas atau bawah? Ayo cepat tebak!",
+   "say_a": "Jerapah! Yang atas dong, yang lehernya panjang itu!"
+  },
+  {
+   "title": "Mana [Orangutan?]",
+   "img_a": "img/hewan-1/q2a.jpg",
+   "img_b": "img/hewan-1/q2b.jpg",
+   "answer": "b",
+   "a": "Orangutan",
+   "level": "Sedang",
+   "cd": 3,
+   "say_q": "Soal dua! Sekarang mana yang orangutan? Hayo, hati hati ya!",
+   "say_a": "Orangutan! Yang bawah! Tadi ada yang pilih gorila?"
+  },
+  {
+   "title": "Mana [Kuda Nil?]",
+   "img_a": "img/hewan-1/q3a.jpg",
+   "img_b": "img/hewan-1/q3b.jpg",
+   "answer": "a",
+   "a": "Kuda Nil",
+   "level": "Sulit",
+   "cd": 3,
+   "say_q": "Soal tiga, mulai susah nih! Dua duanya hewan besar, tapi mana yang kuda nil?",
+   "say_a": "Kuda niiil! Yang atas! Yang bawah itu badak!"
+  },
+  {
+   "title": "Mana [Tapir?]",
+   "img_a": "img/hewan-1/q4a.jpg",
+   "img_b": "img/hewan-1/q4b.jpg",
+   "answer": "b",
+   "a": "Tapir",
+   "level": "Taruhan",
+   "cd": 4,
+   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang tapir? Berani jawab?",
+   "say_a": "Taapiiir! Yang bawah! Kalau kamu benar, kamu hebat banget!",
+   "taruhan": true
+  }
+ ],
+ "outro_sub": "Tulis skormu di komentar!",
+ "outro_cta": "Subscribe buat kuis berikutnya",
+ "credits_img": {
+  "q1a.jpg": {
+   "credit": "Foto: DavidClode / Pixabay",
+   "source": "https://pixabay.com/photos/animal-mammal-giraffe-wildlife-8839173/",
+   "license": "Pixabay Content License"
+  },
+  "q1b.jpg": {
+   "credit": "Foto: ajoheyho / Pixabay",
+   "source": "https://pixabay.com/photos/elephant-animal-safari-mammal-114543/",
+   "license": "Pixabay Content License"
+  },
+  "q2a.jpg": {
+   "credit": "Foto: Sponchia / Pixabay",
+   "source": "https://pixabay.com/photos/gorilla-silverback-ape-monkey-448731/",
+   "license": "Pixabay Content License"
+  },
+  "q2b.jpg": {
+   "credit": "Foto: ambquinn / Pixabay",
+   "source": "https://pixabay.com/photos/orangutan-ape-primate-7760085/",
+   "license": "Pixabay Content License"
+  },
+  "q3a.jpg": {
+   "credit": "Foto: designerpoint / Pixabay",
+   "source": "https://pixabay.com/photos/hippo-hippopotamus-animal-look-515027/",
+   "license": "Pixabay Content License"
+  },
+  "q3b.jpg": {
+   "credit": "Foto: josibo / Pixabay",
+   "source": "https://pixabay.com/photos/rhinoceros-savannah-etosha-namibia-10074916/",
+   "license": "Pixabay Content License"
+  },
+  "q4a.jpg": {
+   "credit": "Foto: ambquinn / Pixabay",
+   "source": "https://pixabay.com/photos/wild-boar-wild-pig-boar-pig-7800887/",
+   "license": "Pixabay Content License"
+  },
+  "q4b.jpg": {
+   "credit": "Foto: Coffee-king / Pixabay",
+   "source": "https://pixabay.com/photos/malayan-tapir-asian-tapir-animal-1734462/",
+   "license": "Pixabay Content License"
+  }
+ }
+}

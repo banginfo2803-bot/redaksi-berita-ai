@@ -1,0 +1,222 @@
+{
+ "title": "Kuis Camilan Manis",
+ "hello": "Halo, teman-teman!",
+ "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
+ "badge": "Kuis Camilan Manis",
+ "badge_emoji": null,
+ "cover": "🍢 + 🐔 = ❓",
+ "prompt_small": "Gabungan emoji ini jadi",
+ "prompt_big": "Makanan [Apa?]",
+ "outro_small": "Kamu bener berapa",
+ "outro_big": "Soal [Nih?]",
+ "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
+ "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
+ "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
+ "shorts_outro": "Kamu bener berapa soal? Tulis skormu di komentar, terus tantang temanmu!",
+ "countdown": 4,
+ "lines": {
+  "question": "Soal nomor {n}.",
+  "answer": "Jawabannya, {a}!"
+ },
+ "thumb": {
+  "emoji": "🍢 + 🐔 = ❓",
+  "text": "Tebak [Makanan?]"
+ },
+ "theme": {
+  "bg_top": "#FFF9F2",
+  "bg_bottom": "#FFE8D0",
+  "grid": "#F8E2CC",
+  "ink": "#1B1209",
+  "soft": "#7A5C45",
+  "blue1": "#F2620C",
+  "blue2": "#FFB27A",
+  "pill": "#F2620C",
+  "warn": "#E11D48",
+  "yellow": "#FFC83D",
+  "sph1": "#FFC38A",
+  "sph2": "#F2620C",
+  "glow": [
+   255,
+   170,
+   90
+  ]
+ },
+ "levels": [
+  {
+   "name": "Mudah",
+   "kicker": "Pemanasan dulu,",
+   "say": "Level mudah! Pemanasan dulu ya.",
+   "questions": [
+    {
+     "q": "🐟 + 🔥",
+     "a": "Ikan Bakar",
+     "hint": "Lauk"
+    },
+    {
+     "q": "🍌 + 🍳",
+     "a": "Pisang Goreng",
+     "hint": "Jajanan",
+     "shorts": true
+    },
+    {
+     "q": "🍢 + 🐔",
+     "a": "Sate Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🧊 + 🍵",
+     "a": "Es Teh",
+     "hint": "Minuman"
+    }
+   ]
+  },
+  {
+   "name": "Sedang",
+   "kicker": "Mulai seru,",
+   "say": "Level sedang! Mulai seru nih.",
+   "questions": [
+    {
+     "q": "🍲 + 🐔",
+     "a": "Soto Ayam",
+     "hint": "Berkuah"
+    },
+    {
+     "q": "🥗 + 🥜",
+     "a": "Gado-gado",
+     "hint": "Sayuran",
+     "shorts": true
+    },
+    {
+     "q": "🍜 + 🐔",
+     "a": "Mie Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🥚 + 🌶️",
+     "a": "Telur Balado",
+     "hint": "Lauk pedas"
+    }
+   ]
+  },
+  {
+   "name": "Sulit",
+   "kicker": "Yang ini bikin mikir,",
+   "say": "Level sulit! Yang ini bikin mikir.",
+   "questions": [
+    {
+     "q": "⚽ + 🍲",
+     "a": "Bakso",
+     "hint": "Berkuah",
+     "shorts": true
+    },
+    {
+     "q": "🍚 + 🟡",
+     "a": "Nasi Kuning",
+     "hint": "Makanan hajatan"
+    },
+    {
+     "q": "🧊 + 🥥",
+     "a": "Es Kelapa Muda",
+     "hint": "Minuman"
+    },
+    {
+     "q": "🥞 + 🍫",
+     "a": "Martabak Manis",
+     "hint": "Jajanan malam",
+     "shorts": true
+    }
+   ]
+  }
+ ],
+ "shorts_items": [
+  {
+   "title": "Mana yang [Permen Lolipop?]",
+   "img_a": "img/camilan-1/q1a.jpg",
+   "img_b": "img/camilan-1/q1b.jpg",
+   "answer": "a",
+   "a": "Permen Lolipop",
+   "level": "Mudah",
+   "cd": 3,
+   "say_q": "Soal satu, level gampang! Mana yang permen lolipop? Atas atau bawah? Ayo cepat tebak!",
+   "say_a": "Lolipop! Yang atas dong, yang warna warni itu!"
+  },
+  {
+   "title": "Mana [Permen Kapas?]",
+   "img_a": "img/camilan-1/q2a.jpg",
+   "img_b": "img/camilan-1/q2b.jpg",
+   "answer": "b",
+   "a": "Permen Kapas",
+   "level": "Sedang",
+   "cd": 3,
+   "say_q": "Soal dua! Sekarang mana yang permen kapas? Hayo, hati hati ya!",
+   "say_a": "Permen kapas! Yang bawah! Tadi ada yang pilih popcorn?"
+  },
+  {
+   "title": "Mana [Gummy Bear?]",
+   "img_a": "img/camilan-1/q3a.jpg",
+   "img_b": "img/camilan-1/q3b.jpg",
+   "answer": "a",
+   "a": "Gummy Bear",
+   "level": "Sulit",
+   "cd": 3,
+   "say_q": "Soal tiga, mulai susah nih! Dua duanya permen kenyal, tapi mana yang gummy bear?",
+   "say_a": "Gummy beaaar! Yang atas! Yang bawah itu bentuknya cacing!"
+  },
+  {
+   "title": "Mana [Jelly Bean?]",
+   "img_a": "img/camilan-1/q4a.jpg",
+   "img_b": "img/camilan-1/q4b.jpg",
+   "answer": "b",
+   "a": "Jelly Bean",
+   "level": "Taruhan",
+   "cd": 4,
+   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang jelly bean? Berani jawab?",
+   "say_a": "Jelly beaaan! Yang bawah! Kalau kamu benar, kamu hebat banget!",
+   "taruhan": true
+  }
+ ],
+ "outro_sub": "Tulis skormu di komentar!",
+ "outro_cta": "Subscribe buat kuis berikutnya",
+ "credits_img": {
+  "q1a.jpg": {
+   "credit": "Foto: WikimediaImages / Pixabay",
+   "source": "https://pixabay.com/photos/candy-sugar-sweet-unhealthy-food-2201920/",
+   "license": "Pixabay Content License"
+  },
+  "q1b.jpg": {
+   "credit": "Foto: matthiasboeckel / Pixabay",
+   "source": "https://pixabay.com/photos/french-fries-potatoes-food-snack-5332766/",
+   "license": "Pixabay Content License"
+  },
+  "q2a.jpg": {
+   "credit": "Foto: dbreen / Pixabay",
+   "source": "https://pixabay.com/photos/new-years-eve-popcorn-food-carton-1085072/",
+   "license": "Pixabay Content License"
+  },
+  "q2b.jpg": {
+   "credit": "Foto: MINDSTEEL / Pixabay",
+   "source": "https://pixabay.com/photos/cotton-candy-sweet-food-containers-6380092/",
+   "license": "Pixabay Content License"
+  },
+  "q3a.jpg": {
+   "credit": "Foto: Shirley810 / Pixabay",
+   "source": "https://pixabay.com/photos/candies-gummies-sweets-171342/",
+   "license": "Pixabay Content License"
+  },
+  "q3b.jpg": {
+   "credit": "Foto: Alexas_Fotos / Pixabay",
+   "source": "https://pixabay.com/photos/gummybears-candies-sweets-bears-1618073/",
+   "license": "Pixabay Content License"
+  },
+  "q4a.jpg": {
+   "credit": "Foto: TastyLens / Pixabay",
+   "source": "https://pixabay.com/photos/candies-sweets-dessert-background-8288760/",
+   "license": "Pixabay Content License"
+  },
+  "q4b.jpg": {
+   "credit": "Foto: pixel1 / Pixabay",
+   "source": "https://pixabay.com/photos/jelly-beans-candy-confection-939754/",
+   "license": "Pixabay Content License"
+  }
+ }
+}

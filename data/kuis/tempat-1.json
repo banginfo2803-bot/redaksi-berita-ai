@@ -1,0 +1,222 @@
+{
+ "title": "Kuis Tempat Terkenal",
+ "hello": "Halo, teman-teman!",
+ "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
+ "badge": "Kuis Tempat Terkenal",
+ "badge_emoji": null,
+ "cover": "🍢 + 🐔 = ❓",
+ "prompt_small": "Gabungan emoji ini jadi",
+ "prompt_big": "Makanan [Apa?]",
+ "outro_small": "Kamu bener berapa",
+ "outro_big": "Soal [Nih?]",
+ "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
+ "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
+ "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
+ "shorts_outro": "Kamu bener berapa soal? Tulis skormu di komentar, terus tantang temanmu!",
+ "countdown": 4,
+ "lines": {
+  "question": "Soal nomor {n}.",
+  "answer": "Jawabannya, {a}!"
+ },
+ "thumb": {
+  "emoji": "🍢 + 🐔 = ❓",
+  "text": "Tebak [Makanan?]"
+ },
+ "theme": {
+  "bg_top": "#FFF9F2",
+  "bg_bottom": "#FFE8D0",
+  "grid": "#F8E2CC",
+  "ink": "#1B1209",
+  "soft": "#7A5C45",
+  "blue1": "#F2620C",
+  "blue2": "#FFB27A",
+  "pill": "#F2620C",
+  "warn": "#E11D48",
+  "yellow": "#FFC83D",
+  "sph1": "#FFC38A",
+  "sph2": "#F2620C",
+  "glow": [
+   255,
+   170,
+   90
+  ]
+ },
+ "levels": [
+  {
+   "name": "Mudah",
+   "kicker": "Pemanasan dulu,",
+   "say": "Level mudah! Pemanasan dulu ya.",
+   "questions": [
+    {
+     "q": "🐟 + 🔥",
+     "a": "Ikan Bakar",
+     "hint": "Lauk"
+    },
+    {
+     "q": "🍌 + 🍳",
+     "a": "Pisang Goreng",
+     "hint": "Jajanan",
+     "shorts": true
+    },
+    {
+     "q": "🍢 + 🐔",
+     "a": "Sate Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🧊 + 🍵",
+     "a": "Es Teh",
+     "hint": "Minuman"
+    }
+   ]
+  },
+  {
+   "name": "Sedang",
+   "kicker": "Mulai seru,",
+   "say": "Level sedang! Mulai seru nih.",
+   "questions": [
+    {
+     "q": "🍲 + 🐔",
+     "a": "Soto Ayam",
+     "hint": "Berkuah"
+    },
+    {
+     "q": "🥗 + 🥜",
+     "a": "Gado-gado",
+     "hint": "Sayuran",
+     "shorts": true
+    },
+    {
+     "q": "🍜 + 🐔",
+     "a": "Mie Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🥚 + 🌶️",
+     "a": "Telur Balado",
+     "hint": "Lauk pedas"
+    }
+   ]
+  },
+  {
+   "name": "Sulit",
+   "kicker": "Yang ini bikin mikir,",
+   "say": "Level sulit! Yang ini bikin mikir.",
+   "questions": [
+    {
+     "q": "⚽ + 🍲",
+     "a": "Bakso",
+     "hint": "Berkuah",
+     "shorts": true
+    },
+    {
+     "q": "🍚 + 🟡",
+     "a": "Nasi Kuning",
+     "hint": "Makanan hajatan"
+    },
+    {
+     "q": "🧊 + 🥥",
+     "a": "Es Kelapa Muda",
+     "hint": "Minuman"
+    },
+    {
+     "q": "🥞 + 🍫",
+     "a": "Martabak Manis",
+     "hint": "Jajanan malam",
+     "shorts": true
+    }
+   ]
+  }
+ ],
+ "shorts_items": [
+  {
+   "title": "Mana yang [Monas?]",
+   "img_a": "img/tempat-1/q1a.jpg",
+   "img_b": "img/tempat-1/q1b.jpg",
+   "answer": "a",
+   "a": "Monas",
+   "level": "Mudah",
+   "cd": 3,
+   "say_q": "Soal satu, level gampang! Mana yang Monas? Atas atau bawah? Ayo cepat tebak!",
+   "say_a": "Monas! Yang atas dong, tugu kebanggaan Jakarta!"
+  },
+  {
+   "title": "Mana [Jam Gadang?]",
+   "img_a": "img/tempat-1/q2a.jpg",
+   "img_b": "img/tempat-1/q2b.jpg",
+   "answer": "b",
+   "a": "Jam Gadang",
+   "level": "Sedang",
+   "cd": 3,
+   "say_q": "Soal dua! Sekarang mana yang Jam Gadang? Hayo, hati hati ya!",
+   "say_a": "Jam Gadang! Yang bawah! Menara jam dari Bukittinggi!"
+  },
+  {
+   "title": "Mana [Gunung Bromo?]",
+   "img_a": "img/tempat-1/q3a.jpg",
+   "img_b": "img/tempat-1/q3b.jpg",
+   "answer": "b",
+   "a": "Gunung Bromo",
+   "level": "Sulit",
+   "cd": 3,
+   "say_q": "Soal tiga, mulai susah nih! Dua duanya gunung cantik, tapi mana yang Bromo?",
+   "say_a": "Bromooo! Yang bawah! Yang atas itu Gunung Fuji dari Jepang!"
+  },
+  {
+   "title": "Mana [Candi Borobudur?]",
+   "img_a": "img/tempat-1/q4a.jpg",
+   "img_b": "img/tempat-1/q4b.jpg",
+   "answer": "b",
+   "a": "Candi Borobudur",
+   "level": "Taruhan",
+   "cd": 4,
+   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang Candi Borobudur? Berani jawab?",
+   "say_a": "Boroboduuur! Yang bawah! Kalau kamu benar, kamu hebat banget!",
+   "taruhan": true
+  }
+ ],
+ "outro_sub": "Tulis skormu di komentar!",
+ "outro_cta": "Subscribe buat kuis berikutnya",
+ "credits_img": {
+  "q1a.jpg": {
+   "credit": "Foto: gunawanteguh / Pixabay",
+   "source": "https://pixabay.com/photos/jakarta-indonesia-national-monument-747835/",
+   "license": "Pixabay Content License"
+  },
+  "q1b.jpg": {
+   "credit": "Foto: TheDigitalArtist / Pixabay",
+   "source": "https://pixabay.com/photos/eiffel-tower-paris-france-3349075/",
+   "license": "Pixabay Content License"
+  },
+  "q2a.jpg": {
+   "credit": "Foto: derwiki / Pixabay",
+   "source": "https://pixabay.com/photos/palace-london-parliament-big-ben-530055/",
+   "license": "Pixabay Content License"
+  },
+  "q2b.jpg": {
+   "credit": "Foto: arjeepers / Pixabay",
+   "source": "https://pixabay.com/photos/rumah-gadang-padang-indonesia-4914211/",
+   "license": "Pixabay Content License"
+  },
+  "q3a.jpg": {
+   "credit": "Foto: kimura2 / Pixabay",
+   "source": "https://pixabay.com/photos/mountain-volcano-peak-summit-477832/",
+   "license": "Pixabay Content License"
+  },
+  "q3b.jpg": {
+   "credit": "Foto: Ri_Lens / Pixabay",
+   "source": "https://pixabay.com/photos/mountain-volcano-cloud-sunset-10444397/",
+   "license": "Pixabay Content License"
+  },
+  "q4a.jpg": {
+   "credit": "Foto: sharonang / Pixabay",
+   "source": "https://pixabay.com/photos/angkor-wat-temple-amazing-934094/",
+   "license": "Pixabay Content License"
+  },
+  "q4b.jpg": {
+   "credit": "Foto: 5477687 / Pixabay",
+   "source": "https://pixabay.com/photos/buddhist-temple-buddhism-religion-2392134/",
+   "license": "Pixabay Content License"
+  }
+ }
+}
