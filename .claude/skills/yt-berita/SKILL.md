@@ -92,7 +92,7 @@ Folder kerja: `~/.claude/youtube/berita/<YYYY-MM-DD>/`. Key API dibaca oleh `../
 4. **Visual** (`berita-visual`): `visual.py --naskah`, lalu periksa dan ganti yang tidak cocok.
 5. **Produksi** (`berita-produksi`): preview, render, carousel. Satu permintaan suara per video.
    Durasi harus di bawah 60 detik. Narasi di atas 52 detik dipercepat otomatis (maks x1,15),
-   dan video di atas 9,3 MB dikompres otomatis supaya bisa masuk Drive (batas konektor 10 MB).
+   dan video di atas 7,2 MB dikompres otomatis supaya bisa masuk Drive (batas konektor 10 MB).
 6. **Kirim** (`berita-pengirim`) ke Drive folder "Shorts Berita Viral - Siap Upload" / tanggal:
    `.mp4`, `-thumb.jpg`, `-metadata.txt`, dan subfolder carousel (PNG + caption.txt) untuk topik yang dipilih.
 7. **Laporan.** Tabel: judul, slot tayang, sumber, jenis visual, durasi, suara ya/tidak, link.

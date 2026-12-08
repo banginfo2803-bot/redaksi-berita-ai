@@ -37,7 +37,7 @@ import render as R  # noqa: E402
 
 W, H = 1080, 1920
 MAX_VOICE = 52.0          # detik narasi maksimum (video Shorts harus di bawah 60 dtk)
-MAX_BYTES = 9_300_000     # batas aman upload konektor Google Drive (10 MB per panggilan)
+MAX_BYTES = 7_200_000     # batas aman upload konektor Drive: 10 MB SETELAH base64 (+33%), jadi file asli maks ~7,3 MB
 NEWS_STYLE = ("Read aloud in Indonesian as a sweet, warm and friendly young female news presenter. "
               "Clear and articulate, calm confident pace, light smile in the voice, trustworthy, "
               "not dramatic, not shouting:")
@@ -272,8 +272,10 @@ def build(n, voice=True):
         for attempt in range(3):
             dur = tts.synth("\n\n".join(says), tmp, style=style, nocache=attempt > 0)
             ok, gap = audio_ok(tmp)
-            if ok: break
-            print(f"  [suara] rekaman janggal (jeda diam {gap:.1f} dtk, kemungkinan teks terlewat), minta ulang ({attempt + 1}/3)")
+            words = sum(len(x.split()) for x in says); wajar = 0.30 * words <= dur <= 0.80 * words
+            if ok and wajar: break
+            why = f"durasi {dur:.0f} dtk tidak wajar untuk {words} kata" if not wajar else f"jeda diam {gap:.1f} dtk, kemungkinan teks terlewat"
+            print(f"  [suara] rekaman janggal ({why}), minta ulang ({attempt + 1}/3)")
         else: raise SystemExit("[suara] 3 kali rekaman TTS tetap janggal. Jangan unggah video ini, laporkan.")
         if dur > MAX_VOICE:
             f = min(1.15, dur / MAX_VOICE); fast = tmp.replace(".wav", "_cepat.wav")
