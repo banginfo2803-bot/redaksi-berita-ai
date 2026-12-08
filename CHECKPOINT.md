@@ -46,3 +46,11 @@ Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita
 - Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/makanan-1.json --shorts 4`
 - SELESAI: render dengan suara 76 dtk (soal 1 muncul di 0,2 dtk, tanpa hening >1 dtk), sudah di Drive folder "Kuis Foto A-B (suara + sfx)".
 - Catatan: Network secret Gemini berheader Authorization membuat semua key kena 401. Jangan simpan key Gemini lewat Network secrets, taruh di variabel GEMINI_API_KEYS. Sesi ini dipindah ke environment "redaksi-berita-ai" tanpa secret itu. Secret lama di environment Default sebaiknya dihapus.
+
+## Tiga kuis foto A/B baru (camilan-1, tempat-1, hewan-1)
+- Topik diambil dari pola video terlaris @tipspintar (permen 365 rb tayangan, kota 43 rb, hewan). Isi dan foto dibuat sendiri. Foto Pixabay di `data/kuis/img/<slug>/`, metadata di `data/kuis/<slug>-metadata.md`.
+- Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/<slug>.json --shorts 4` (tiap video sekitar 9 baris suara).
+- STATUS: spesifikasi dan metadata siap. Video BELUM jadi karena kuota harian Gemini TTS gratis (10 permintaan per model per hari) habis di semua model (2.5 flash, 3.1, 3.8, 3.8 lite). Kuota reset sekitar 15 jam setelah 08 Des 2026 17:50 UTC.
+- Model 3.x membacakan kalimat petunjuk gaya, jadi `shorts_kuis.py` memakai tag pendek `[excited, fast, playful]` untuk model "gemini-3...". `tts.py` kini menunggu batas per menit (3 per menit) alih-alih menandai key habis.
+- `~/.claude/youtube/suara.json` (salinan lokal) dan `data/suara.json` harus sama. Model sekarang gemini-3.1-flash-tts-preview.
+- Agar bisa lebih dari 10 baris per hari: tambahkan beberapa key Gemini ke variabel GEMINI_API_KEYS (dipisah koma), atau aktifkan billing. Jangan lewat Network secrets.
