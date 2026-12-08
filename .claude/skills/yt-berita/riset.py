@@ -106,6 +106,8 @@ def cluster(items):
         else: groups.append({"items": [it], "seed": tk, "tokens": set(tk)})
     return groups
 
+HUMAN = re.compile(r"\b(bocah|siswi|siswa|ibu|nenek|kakek|warga|pedagang|pelajar|guru|petugas|medali|juara|harga|mahal|viral|nyamar|ternyata|korban|selamat|haru|dipuji|diundang)\b", re.I)
+
 def score(groups, trends, now):
     res = []
     for g in groups:
@@ -116,6 +118,7 @@ def score(groups, trends, now):
         age_h = (now - max(ts)) / 3600 if ts else 6
         s = len(srcs) * 10 + (6 if pop else 0) + sum(4 + min(6, n // 1000) for _, n in tr_hit) - min(age_h, 24) * 0.5
         text = " ".join(i["title"] + " " + i["summary"] for i in g["items"])
+        s += min(8, 2 * len(set(m.lower() for m in HUMAN.findall(text))))
         sens = bool(SENSITIF.search(text))
         if sens and len(srcs) < 3: continue
         main = max(g["items"], key=lambda i: (bool(i["summary"]), len(i["title"])))

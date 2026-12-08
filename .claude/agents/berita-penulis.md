@@ -25,3 +25,9 @@ Untuk setiap topik yang diberikan:
   Jangan pernah meninggalkan placeholder.
 - Variasikan pembuka dan penutup antar video. Jangan pakai kalimat template yang sama.
 Simpan ke path yang diminta. Kembalikan daftar klaim penting + sumbernya untuk diperiksa.
+
+
+## Gaya judul dan topik (dari channel referensi, lihat data/channel.md)
+- Utamakan kisah manusia, harga yang tidak masuk akal, kejadian ironis, dan prestasi. Judul: subjek spesifik + detail ironi atau emosi di ujung ("Ternyata", "Malah", "Nyaris", "Lebih Mahal dari"), 55 sampai 90 karakter.
+- Jangan menyalin judul channel lain. Hook adegan 1 harus menyebut detail paling mengejutkan di detik pertama.
+- Narasi mengalir tanpa jeda panjang: kalimat pendek, tanpa tanda baca pemisah yang memaksa berhenti lama.

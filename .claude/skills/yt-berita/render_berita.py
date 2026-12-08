@@ -212,16 +212,16 @@ def scene(n, sc, idx, total, narr, first=False, last=False):
     if sc.get("big"):
         b, t = R.words_line(sc["big"], "black", 96 if len(sc["big"]) < 22 else 80, R.THEME["ink"], 400, W, t, stagger=0.13, twotone=True, max_w=W * 0.92); els += b
     ve, vev = visual_els(sc.get("visual", {}), t + 0.1, 900); els += ve; events += vev
-    v0 = 0.35; vd = len(narr) / R.SR if narr is not None else max(3.0, len(sc.get("say", "")) / 15)
+    v0 = 0.08; vd = len(narr) / R.SR if narr is not None else max(3.0, len(sc.get("say", "")) / 15)
     if narr is not None: events.append((v0, "voice", narr, 1.0))
     if sc.get("say"): els.append(Caption(sc["say"], v0, vd, 1490))
-    dur = max(v0 + vd + 0.45, t + 1.6)
+    dur = max(v0 + vd + 0.1, t + 1.2)
     if last:
         cta = R.pill_img(n.get("cta", "Follow buat berita viral berikutnya"), 34, R.rgb(R.THEME["pill"]), (255, 255, 255, 255), emoji="🔔")
         tc = v0 + vd + 0.2
         els.append(R.El(cta, W / 2, 1620, tc, kind="pop")); events.append((tc, "sfx", "pop", 0.5))
         els.append(R.Cursor(((W * 0.8, 1800), (W / 2 + cta.width * 0.2, 1600)), tc + 0.3, tc + 1.1, tc + 1.1))
-        dur = tc + 2.4
+        dur = tc + 1.2
     return R.Scene(dur, els, events)
 
 def split_by_silence(audio, k, sr):
@@ -248,6 +248,28 @@ def split_by_silence(audio, k, sr):
         segs.append(seg[max(0, nz[0] - int(sr * 0.05)): nz[-1] + int(sr * 0.12)] if len(nz) else seg)
     return segs
 
+def tighten(seg, sr, max_gap=0.22, keep=0.10):
+    """Buang jeda: potong hening di awal/akhir dan pendekkan hening di tengah jadi `keep` detik."""
+    win = int(sr * 0.01); n = len(seg) // win
+    if n < 5: return seg
+    rms = np.sqrt(np.mean(seg[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
+    quiet = rms < max(rms.max() * 0.03, 1e-4); out, i = [], 0
+    idx = np.where(~quiet)[0]
+    if len(idx) == 0: return seg
+    a, b = idx[0], idx[-1] + 1; i = a
+    while i < b:
+        if quiet[i]:
+            j = i
+            while j < b and quiet[j]: j += 1
+            if (j - i) * 0.01 > max_gap:
+                out.append(seg[i * win: (i + int(keep / 0.01)) * win]); i = j; continue
+            out.append(seg[i * win: j * win]); i = j
+        else:
+            j = i
+            while j < b and not quiet[j]: j += 1
+            out.append(seg[i * win: j * win]); i = j
+    return np.concatenate(out) if out else seg
+
 def audio_ok(path, max_gap=4.0):
     """TTS kadang memotong atau melewatkan bagian teks, hasilnya jeda diam panjang di tengah rekaman.
     Kembalikan (ok, jeda_terpanjang_dtk)."""
@@ -268,7 +290,7 @@ def build(n, voice=True):
     k = len(n["scenes"]); narrs = [None] * k
     if voice:
         says = [sc.get("say", "").strip() for sc in n["scenes"]]
-        style = n.get("voice_style", NEWS_STYLE) + " Pause for about one second between paragraphs."
+        style = n.get("voice_style", NEWS_STYLE) + " Speak continuously and fluidly with no long pauses, only a very short breath between paragraphs."
         for attempt in range(3):
             dur = tts.synth("\n\n".join(says), tmp, style=style, nocache=attempt > 0)
             ok, gap = audio_ok(tmp)
@@ -288,7 +310,8 @@ def build(n, voice=True):
             tot = sum(len(x) for x in says) or 1; segs, pos = [], 0
             for x in says:
                 L = int(len(full) * len(x) / tot); segs.append(full[pos:pos + L]); pos += L
-        narrs = segs
+        narrs = [tighten(x, R.SR) for x in segs]
+        print(f"  [suara] jeda dibuang: {sum(len(x) for x in segs) / R.SR:.1f} dtk jadi {sum(len(x) for x in narrs) / R.SR:.1f} dtk")
     return [scene(n, sc, i + 1, k, narrs[i], first=(i == 0), last=(i == k - 1)) for i, sc in enumerate(n["scenes"])]
 
 def thumbnail(n, out):
