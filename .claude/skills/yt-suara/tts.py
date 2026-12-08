@@ -42,13 +42,13 @@ def _post(model, body, key):
     with urllib.request.urlopen(req, timeout=180, context=ctx) as r:
         return json.load(r)
 
-def synth(text, out, voice=None, style=None, model=None, retries=6):
+def synth(text, out, voice=None, style=None, model=None, retries=6, nocache=False):
     """Tulis text sebagai WAV ke out. Mengembalikan durasi (detik)."""
     p = profile(); voice = voice or p["voice"]; style = style if style is not None else p["style"]
     model = model or p["model"]
     h = hashlib.sha1(f"{model}|{voice}|{style}|{text}".encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True); cached = os.path.join(CACHE, h + ".wav")
-    if not os.path.exists(cached):
+    if nocache or not os.path.exists(cached):
         import keys as K
         body = {"contents": [{"parts": [{"text": f"{style} {text}".strip()}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],

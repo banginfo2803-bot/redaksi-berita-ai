@@ -248,6 +248,18 @@ def split_by_silence(audio, k, sr):
         segs.append(seg[max(0, nz[0] - int(sr * 0.05)): nz[-1] + int(sr * 0.12)] if len(nz) else seg)
     return segs
 
+def audio_ok(path, max_gap=4.0):
+    """TTS kadang memotong atau melewatkan bagian teks, hasilnya jeda diam panjang di tengah rekaman.
+    Kembalikan (ok, jeda_terpanjang_dtk)."""
+    a = R.load_audio(path); win = int(R.SR * 0.1); k = len(a) // win
+    if k < 10: return False, 0.0
+    rms = np.sqrt(np.mean(a[: k * win].reshape(k, win) ** 2, axis=1) + 1e-12); q = rms < max(rms.max() * 0.03, 1e-4)
+    idx = np.where(~q)[0]
+    if len(idx) == 0: return False, 0.0
+    q = q[idx[0]: idx[-1] + 1]; best = cur = 0
+    for x in q: cur = cur + 1 if x else 0; best = max(best, cur)
+    return best * 0.1 <= max_gap, best * 0.1
+
 def build(n, voice=True):
     """Narasi seluruh video dibuat dalam SATU permintaan TTS (hemat kuota), lalu dipotong per adegan."""
     import tts
@@ -257,7 +269,12 @@ def build(n, voice=True):
     if voice:
         says = [sc.get("say", "").strip() for sc in n["scenes"]]
         style = n.get("voice_style", NEWS_STYLE) + " Pause for about one second between paragraphs."
-        dur = tts.synth("\n\n".join(says), tmp, style=style)
+        for attempt in range(3):
+            dur = tts.synth("\n\n".join(says), tmp, style=style, nocache=attempt > 0)
+            ok, gap = audio_ok(tmp)
+            if ok: break
+            print(f"  [suara] rekaman janggal (jeda diam {gap:.1f} dtk, kemungkinan teks terlewat), minta ulang ({attempt + 1}/3)")
+        else: raise SystemExit("[suara] 3 kali rekaman TTS tetap janggal. Jangan unggah video ini, laporkan.")
         if dur > MAX_VOICE:
             f = min(1.15, dur / MAX_VOICE); fast = tmp.replace(".wav", "_cepat.wav")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-filter:a", f"atempo={f:.3f}", fast], check=True)
