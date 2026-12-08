@@ -26,3 +26,9 @@ Ini memasang skill dan agent ke `~/.claude` dan menautkan `~/.claude/youtube` ke
 - Jangan pernah menulis, mencetak, atau meminta API key di chat, log, commit, atau file yang masuk git.
 - Jangan memakai foto atau video dari situs berita atau media sosial, meski diberi kredit.
 - Semua fakta harus ada di artikel sumber, minimal 2 media.
+
+## Catatan orkestrator
+
+- Jalankan subagent di foreground (`run_in_background: false`) dan berurutan sesuai alur, supaya putaran
+  tidak terputus di tengah. Satu putaran harus selesai sampai laporan akhir dalam satu sesi.
+- Kirim ke subagent path file, bukan isi file, supaya hemat token.
