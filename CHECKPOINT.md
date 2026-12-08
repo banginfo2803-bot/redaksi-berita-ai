@@ -1,0 +1,34 @@
+# Checkpoint redaksi (diperbarui 2026-12-08, malam)
+
+Pegang berkas ini kalau mau lanjut di desktop. Setiap selesai satu tahap kerja, berkas ini diperbarui dan di-push.
+
+## Sudah selesai
+- Pipeline lengkap: riset (7 RSS + tren), naskah (Opus), cek fakta (Sonnet), visual (Pixabay, Pexels, Wikimedia, ilustrasi), render 9:16 bersuara Leda, carousel IG, upload Drive.
+- Suara: jeda antar adegan dibuang otomatis (`tighten()` di render_berita.py). Validasi rekaman TTS dengan retry. Batas 52 dtk suara, video di bawah 60 dtk, ukuran maks 7,2 MB untuk Drive.
+- Gaya topik dan judul ditiru dari @bangmilenz (data/channel.md, agents/berita-penulis.md). Skor riset diberi bonus kisah manusia.
+- Hasil di Drive: folder "Shorts Berita Viral - Siap Upload" (2026-12-08 = 6 video revisi, "2026-12-09 gaya baru" = 3 video baru + 3 carousel).
+- Jadwal otomatis (dibuat di UI claude.ai, tidak bisa diubah agen): Siang 07:45 dan Sore 13:45 Asia/Bangkok.
+
+## Belum selesai atau perlu keputusanmu
+1. Key Gemini nomor 1 invalid. Hapus dari env `GEMINI_API_KEYS`. Key 2 sampai 6 valid.
+2. Ilustrasi AI Gemini butuh billing. Tanpa itu dipakai ilustrasi Pixabay atau kartu emoji.
+3. Google Images tidak dipakai (diblokir sandbox, dan hasilnya berhak cipta). Kalau mau sumber lebih luas yang legal, izinkan host `api.openverse.org` (lisensi CC) di environment.
+4. `redaksi-log.md` di Drive versi lama dan tidak bisa diedit lewat konektor.
+5. Perbaikan kualitas yang belum dikerjakan: detik pertama masih kosong sebelum animasi masuk, kotak teks menimpa foto, teks carousel terlalu padat, ekor hening 1,4 dtk di akhir video.
+6. Host `aiplatform.googleapis.com` di environment tidak terpakai, boleh dihapus.
+7. Notifikasi email atau push pada tugas terjadwal masih mati.
+
+## Pasang di desktop
+```bash
+git clone https://github.com/banginfo2803-bot/redaksi-berita-ai
+cd redaksi-berita-ai
+bash setup.sh
+```
+Butuh Python 3, Pillow, numpy, ffmpeg, Claude Code. Buat `data/keys.json` (tidak ikut git):
+```json
+{"gemini": ["KEY1", "KEY2"], "pixabay": ["KEY"]}
+```
+Lalu di Claude Code ketik: `jalankan yt-berita`.
+
+## Aturan yang tidak boleh dilanggar
+Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita atau media sosial. Tidak ada yang dipublikasikan otomatis. Key tidak pernah ditulis di chat, log, atau git.
