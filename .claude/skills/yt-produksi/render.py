@@ -450,13 +450,22 @@ def _render_scene(args):
     p.stdin.close(); p.wait()
     return path
 
+def _trim(a, lead=0.06, tail=0.12):
+    """Buang hening di awal dan akhir klip suara supaya kuis tidak terasa berjeda."""
+    win = int(SR * 0.01); n = len(a) // win
+    if n < 5: return a
+    rms = np.sqrt(np.mean(a[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
+    idx = np.where(rms > max(rms.max() * 0.04, 1e-4))[0]
+    if len(idx) == 0: return a
+    return a[max(0, int((idx[0] * 0.01 - lead) * SR)): int((idx[-1] * 0.01 + 0.01 + tail) * SR)]
+
 def build_scenes(q, W, H, voice, only=None, clip=False):
     import tts
     work_tmp = os.path.join(os.path.expanduser("~/.claude/youtube/cache"), "tmp.wav")
     lines = q.get("lines", {})
     def say(text):
         if not voice or not text: return None
-        tts.synth(text, work_tmp); return load_audio(work_tmp)
+        tts.synth(text, work_tmp); return _trim(load_audio(work_tmp))
     cd = int(q.get("countdown", 5))
     items = [(lv, it) for lv in q["levels"] for it in lv["questions"]]
     if only: items = [x for x in items if x[1].get("shorts")][:only] or items[:only]

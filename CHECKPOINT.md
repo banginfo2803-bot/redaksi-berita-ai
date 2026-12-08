@@ -12,6 +12,9 @@ Pegang berkas ini kalau mau lanjut di desktop. Setiap selesai satu tahap kerja, 
 - Putaran 3 ("seru"): trulek jawa punah, rupiah Rp18.400, BBM subsidi. Folder Drive "2026-12-10 seru". Hook sudah terbaca sejak detik pertama (render_berita.py, scene pertama).
 - Topik teratas channel referensi (medali emas siswi, singa buta, Saidin Samsat, DPR pidana orang tua) TIDAK bisa diverifikasi dari 2 media besar lewat sandbox, jadi dipakai kategori setara dari berita hari ini. Kalau mau topik persis itu, beri tautan artikel dari 2 media.
 
+- Putaran KUIS (metode ATM dari @tipspintar): "Tebak Makanan Indonesia dari Emoji", 12 soal (data/kuis/makanan-1.json), Shorts 4 soal 48 dtk sudah di Drive folder "Kuis Makanan (ATM Tips Pintar)". Dua referensi tersimpan permanen di data/channel.md. Gaya suara kuis di data/suara.json. Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/makanan-1.json --shorts 4`.
+- Video kuis panjang 16:9 (12 soal) BELUM dirender: kuota TTS harian beberapa key habis. Jalankan ulang besok tanpa `--shorts`.
+
 ## Belum selesai atau perlu keputusanmu
 1. Key Gemini nomor 1 invalid. Hapus dari env `GEMINI_API_KEYS`. Key 2 sampai 6 valid.
 2. Ilustrasi AI Gemini butuh billing. Tanpa itu dipakai ilustrasi Pixabay atau kartu emoji.

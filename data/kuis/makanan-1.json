@@ -1,0 +1,36 @@
+{
+  "title": "Tebak Makanan Indonesia dari Emoji 🍢🍲🥞 Mudah, Sedang, Sulit",
+  "hello": "Halo, teman-teman!",
+  "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
+  "badge": "Kuis Makanan Nusantara", "badge_emoji": "🍽️", "cover": "🍢 + 🐔 = ❓",
+  "prompt_small": "Gabungan emoji ini jadi", "prompt_big": "Makanan [Apa?]",
+  "outro_small": "Kamu bisa tebak", "outro_big": "Berapa [Soal?]",
+  "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
+  "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
+  "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
+  "shorts_outro": "Skormu berapa dari empat? Tulis di komentar ya!",
+  "countdown": 4,
+  "lines": {"question": "Soal nomor {n}.", "answer": "Jawabannya, {a}!"},
+  "thumb": {"emoji": "🍢 + 🐔 = ❓", "text": "Tebak [Makanan?]"},
+  "theme": {"blue1": "#FF7A1F", "blue2": "#FFC38A", "pill": "#F2620C"},
+  "levels": [
+    {"name": "Mudah", "kicker": "Pemanasan dulu,", "say": "Level mudah! Pemanasan dulu ya.", "questions": [
+      {"q": "🐟 + 🔥", "a": "Ikan Bakar", "hint": "Lauk"},
+      {"q": "🍌 + 🍳", "a": "Pisang Goreng", "hint": "Jajanan", "shorts": true},
+      {"q": "🍢 + 🐔", "a": "Sate Ayam", "hint": "Makanan"},
+      {"q": "🧊 + 🍵", "a": "Es Teh", "hint": "Minuman"}
+    ]},
+    {"name": "Sedang", "kicker": "Mulai seru,", "say": "Level sedang! Mulai seru nih.", "questions": [
+      {"q": "🍲 + 🐔", "a": "Soto Ayam", "hint": "Berkuah"},
+      {"q": "🥗 + 🥜", "a": "Gado-gado", "hint": "Sayuran", "shorts": true},
+      {"q": "🍜 + 🐔", "a": "Mie Ayam", "hint": "Makanan"},
+      {"q": "🥚 + 🌶️", "a": "Telur Balado", "hint": "Lauk pedas"}
+    ]},
+    {"name": "Sulit", "kicker": "Yang ini bikin mikir,", "say": "Level sulit! Yang ini bikin mikir.", "questions": [
+      {"q": "⚽ + 🍲", "a": "Bakso", "hint": "Berkuah", "shorts": true},
+      {"q": "🍚 + 🟡", "a": "Nasi Kuning", "hint": "Makanan hajatan"},
+      {"q": "🧊 + 🥥", "a": "Es Kelapa Muda", "hint": "Minuman"},
+      {"q": "🥞 + 🍫", "a": "Martabak Manis", "hint": "Jajanan malam", "shorts": true}
+    ]}
+  ]
+}
