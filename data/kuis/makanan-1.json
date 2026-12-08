@@ -136,7 +136,7 @@
    "answer": "a",
    "a": "Sate",
    "level": "Mudah",
-   "cd": 4,
+   "cd": 3,
    "say_q": "Soal satu, level gampang! Mana yang sate? Atas atau bawah? Ayo cepat tebak!",
    "say_a": "Sate! Yang atas dong, gampang kan?"
   },
@@ -147,7 +147,7 @@
    "answer": "b",
    "a": "Bakso",
    "level": "Sedang",
-   "cd": 4,
+   "cd": 3,
    "say_q": "Soal dua! Sekarang mana yang bakso? Hayo, hati hati ya!",
    "say_a": "Baksooo! Yang bawah! Tadi ada yang pilih atas?"
   },
@@ -158,7 +158,7 @@
    "answer": "b",
    "a": "Pisang Goreng",
    "level": "Sulit",
-   "cd": 4,
+   "cd": 3,
    "say_q": "Soal tiga, mulai susah nih! Dua duanya gorengan, tapi mana yang pisang goreng?",
    "say_a": "Pisang goreeeng! Yang bawah! Yang atas itu samosa!"
   },
@@ -170,7 +170,7 @@
    "a": "Es Cendol",
    "level": "Taruhan",
    "taruhan": true,
-   "cd": 5,
+   "cd": 4,
    "say_q": "Soal taruhan! Ini yang paling susah. Mana yang es cendol? Berani jawab?",
    "say_a": "Es cendooool! Yang bawah! Kalau kamu benar, kamu hebat banget!"
   }

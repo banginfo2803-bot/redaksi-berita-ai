@@ -129,8 +129,6 @@ class Dots:
             if i == s.cur and t < s.a0: r += 5 * (0.5 + 0.5 * math.sin(t * 6))
             if done: d.ellipse([cx - r, s.y - r, cx + r, s.y + r], fill=col)
             else: d.ellipse([cx - r, s.y - r, cx + r, s.y + r], outline=col, width=6, fill=(255, 255, 255, 140))
-            if i == s.tar:
-                f = _font(30); tb = d.textbbox((0, 0), "!", font=f); d.text((cx - (tb[2] + tb[0]) / 2, s.y - (tb[3] + tb[1]) / 2), "!", font=f, fill=(255, 255, 255, 255) if done else col)
 
 
 class Flash:
@@ -180,7 +178,7 @@ def _head(R, W, H, q, sz):
 
 
 def scene_q(R, W, H, q, it, n, total, narr_q, narr_a, base_dir):
-    sz = min(W, H); cd = int(it.get("cd", 4)); taruhan = bool(it.get("taruhan"))
+    sz = min(W, H); cd = int(it.get("cd", 3)); taruhan = bool(it.get("taruhan"))
     els = [_head(R, W, H, q, sz)]; events = [(0.0, "sfx", "whoosh", 0.5)]
     lvl = it.get("level", "Mudah"); lcol = LEVEL_COL.get(lvl, R.THEME["pill"])
     label = "SOAL TARUHAN" if taruhan else f"LEVEL {lvl.upper()}"
@@ -190,16 +188,16 @@ def scene_q(R, W, H, q, it, n, total, narr_q, narr_a, base_dir):
     qa, t = R.words_line(it.get("title", q.get("prompt", "Mana yang [Bakso?]")), "black", int(sz * 0.105), R.THEME["ink"], H * 0.148, W, 0.0, stagger=0.06, twotone=True)
     for e in qa: e.t_out = a0
     els += qa
-    c_, t2 = R.words_line("Jawabannya,", "medium", int(sz * 0.05), R.THEME["soft"], H * 0.128, W, a0 + 0.05, stagger=0.04)
-    d_, t2 = R.words_line(R._twotone_answer(it["a"]) if " " in it["a"].strip() else f"[{it['a']}]", "black", int(sz * 0.105), R.THEME["ink"], H * 0.168, W, a0 + 0.1, stagger=0.08, twotone=True)
+    c_, t2 = R.words_line("Jawabannya,", "medium", int(sz * 0.045), R.THEME["soft"], H * 0.138, W, a0 + 0.05, stagger=0.04)
+    d_, t2 = R.words_line(R._twotone_answer(it["a"]) if " " in it["a"].strip() else f"[{it['a']}]", "black", int(sz * 0.095), R.THEME["ink"], H * 0.182, W, a0 + 0.1, stagger=0.08, twotone=True)
     els += c_ + d_
-    fw, fh = int(W * 0.86), int(H * 0.25); ok = it.get("answer", "a").lower()
+    fw, fh = int(W * 0.86), int(H * 0.26); ok = it.get("answer", "a").lower()
     an, aw = _frame_imgs(os.path.join(base_dir, it["img_a"]), fw, fh, "A")
     bn, bw = _frame_imgs(os.path.join(base_dir, it["img_b"]), fw, fh, "B")
-    ya, yb = H * 0.335, H * 0.615
+    ya, yb = H * 0.362, H * 0.647
     els.append(Photo(an, aw, W / 2, ya, 0.2, -1, a0, ok == "a")); els.append(Photo(bn, bw, W / 2, yb, 0.55, 1, a0, ok == "b"))
     events += [(0.2, "sfx", "pop", 0.45), (0.55, "sfx", "pop", 0.45)]
-    els.append(Bar(W, H * 0.79, int(W * 0.78), 34, c0, a0))
+    els.append(Bar(W, H * 0.822, int(W * 0.78), 34, c0, a0))
     for k in range(cd): events.append((c0 + k, "sfx", "tick", 0.55))
     if taruhan:
         els.append(Pulse(W, H, c0 - 0.2, a0)); events.append((max(0.0, a0 - 3.0), "sfx", "drum", 0.8))
@@ -208,9 +206,9 @@ def scene_q(R, W, H, q, it, n, total, narr_q, narr_a, base_dir):
     cyc = ya if ok == "a" else yb
     els.append(Confetti(W / 2, cyc, a0 + 0.02, n=80 if taruhan else 60, seed=n))
     chip = R.pill_img(it["a"].upper(), int(sz * 0.05), R.rgb(R.THEME["pill"]), (255, 255, 255, 255))
-    els.append(R.El(chip, W / 2, H * 0.855, a0 + 0.08, kind="pop", dur=0.3))
+    els.append(R.El(chip, W / 2, H * 0.878, a0 + 0.08, kind="pop", dur=0.3))
     tar_idx = next((i for i, x in enumerate(q["shorts_items"]) if x.get("taruhan")), -1)
-    els.append(Dots(W, H * 0.915, total, n - 1, tar_idx, a0, R.rgb(R.THEME["pill"])))
+    els.append(Dots(W, H * 0.935, total, n - 1, tar_idx, a0, R.rgb(R.THEME["pill"])))
     va = a0 + 0.12
     if narr_q is not None: events.append((v0, "voice", narr_q, 1.0))
     if narr_a is not None: events.append((va, "voice", narr_a, 1.0))
@@ -220,8 +218,8 @@ def scene_q(R, W, H, q, it, n, total, narr_q, narr_a, base_dir):
 
 def scene_out(R, W, H, q, narr):
     sz = min(W, H); L = R.layout(W, H); els = [_head(R, W, H, q, sz)]
-    a, t = R.words_line(q.get("outro_small", "Kamu bener berapa"), "medium", int(sz * 0.06), R.THEME["soft"], H * 0.2, W, 0.0, stagger=0.04)
-    b, t = R.words_line(q.get("outro_big", "Soal [Nih?]"), "black", int(sz * 0.15), R.THEME["ink"], H * 0.265, W, 0.08, stagger=0.07, twotone=True)
+    a, t = R.words_line(q.get("outro_small", "Kamu bener berapa"), "medium", int(sz * 0.06), R.THEME["soft"], H * 0.27, W, 0.0, stagger=0.04)
+    b, t = R.words_line(q.get("outro_big", "Soal [Nih?]"), "black", int(sz * 0.15), R.THEME["ink"], H * 0.335, W, 0.08, stagger=0.07, twotone=True)
     els += a + b
     events = [(0.0, "sfx", "whoosh", 0.5)]
     # chip skor 0..N yang memantul satu-satu
@@ -229,14 +227,14 @@ def scene_out(R, W, H, q, narr):
                                                   (255, 255, 255, 255) if i == n else R.rgb(R.THEME["ink"])) for i in range(n + 1)]
     tot = sum(c.width for c in chips) + 22 * n; x = W / 2 - tot / 2
     for i, c in enumerate(chips):
-        ti = 0.35 + i * 0.13; els.append(R.El(c, x + c.width / 2, H * 0.43, ti, kind="pop")); events.append((ti, "sfx", "pop", 0.4)); x += c.width + 22
-    c2, t = R.words_line(q.get("outro_sub", "Tulis skormu di komentar!"), "black", int(sz * 0.075), R.THEME["ink"], H * 0.56, W, 0.9, stagger=0.06, twotone=False)
+        ti = 0.35 + i * 0.13; els.append(R.El(c, x + c.width / 2, H * 0.5, ti, kind="pop")); events.append((ti, "sfx", "pop", 0.4)); x += c.width + 22
+    c2, t = R.words_line(q.get("outro_sub", "Tulis skormu di komentar!"), "black", int(sz * 0.075), R.THEME["ink"], H * 0.61, W, 0.9, stagger=0.06, twotone=False)
     els += c2
     btn = R.pill_img(q.get("outro_cta", "Subscribe buat kuis berikutnya"), int(sz * 0.045), R.rgb(R.THEME["pill"]), (255, 255, 255, 255))
-    by = H * 0.66; els.append(R.El(btn, W / 2, by, 1.3, kind="pop"))
-    tc = 2.3; els.append(R.Cursor(((W * 0.8, by + sz * 0.3), (W / 2 + btn.width * 0.25, by - sz * 0.01)), 1.6, tc, tc))
+    by = H * 0.72; els.append(R.El(btn, W / 2, by, 1.3, kind="pop"))
+    tc = 2.3; els.append(R.Cursor(((W * 0.8, by + sz * 0.3), (W / 2 + btn.width * 0.46, by + btn.height * 0.3)), 1.6, tc, tc))
     events += [(tc, "sfx", "pop", 0.5), (0.0, "sfx", "yay", 0.4)]
     if narr is not None: events.append((0.1, "voice", narr, 1.0))
-    els.append(Confetti(W / 2, H * 0.4, 0.05, n=50, seed=11))
+    els.append(Confetti(W / 2, H * 0.45, 0.05, n=50, seed=11))
     dur = max(tc + 0.9, 0.1 + (len(narr) / R.SR if narr is not None else 0) + 0.4, 3.6)
     return R.Scene(dur, els, events)
