@@ -16,7 +16,7 @@ FILE = os.path.expanduser("~/.claude/youtube/keys.json")
 
 def keys(service):
     env = os.environ.get(f"{service.upper()}_API_KEYS") or os.environ.get(f"{service.upper()}_API_KEY") or ""
-    ks = [k.strip() for k in env.split(",") if k.strip()]
+    ks = [k.strip().strip("\"'") for k in env.replace("\n", ",").split(",") if k.strip().strip("\"'")]
     if not ks and os.path.exists(FILE):
         try: ks = [k for k in json.load(open(FILE)).get(service, []) if k]
         except Exception: ks = []

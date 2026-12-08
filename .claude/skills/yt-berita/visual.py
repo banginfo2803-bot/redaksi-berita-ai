@@ -11,7 +11,8 @@ Urutan sumber (berhenti di yang pertama berhasil):
   2. Pixabay foto                             Pixabay Content License
   3. Pexels video / foto (bila ada key)       lisensi Pexels
   4. Wikimedia Commons foto                   CC BY / CC BY-SA / CC0 / public domain (NC & ND dibuang)
-  5. Ilustrasi AI Gemini (--illustrate)       diberi label "Ilustrasi AI" di video
+  5. Ilustrasi AI Gemini (--illustrate)       diberi label "Ilustrasi AI" di video (butuh billing)
+  6. Ilustrasi Pixabay (vektor/gambar)        gratis, diberi label "Ilustrasi"
 
 Hasil: <out>/visual.(mp4|jpg|png) + <out>/visual.json berisi type, file, credit, source, label.
 TIDAK mengambil foto/video dari situs berita atau media sosial: mencantumkan sumber bukan izin.
@@ -42,7 +43,7 @@ def req(url, headers=None, data=None, binary=False, tries=3):
 def strip(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 # ---------- Pixabay ----------
-def pixabay(query, kind):
+def pixabay(query, kind, image_type="photo"):
     """Key Pixabay dikirim di URL, jadi wajib dari env/keys.json. Tanpa key: lewati."""
     q = query[:100]
     for key in K.usable("pixabay"):
@@ -59,12 +60,13 @@ def pixabay(query, kind):
                                 "source": v.get("pageURL"), "license": "Pixabay Content License"}
             else:
                 d = json.loads(req("https://pixabay.com/api/?" + urllib.parse.urlencode(
-                    {"key": key, "q": q, "image_type": "photo", "orientation": "horizontal", "safesearch": "true",
+                    {"key": key, "q": q, "image_type": image_type, "orientation": "horizontal", "safesearch": "true",
                      "per_page": 15, "min_width": 1000, "lang": "en"})))
                 for p in d.get("hits", []):
+                    ill = image_type != "photo"
                     return {"type": "photo", "url": p.get("largeImageURL") or p["webformatURL"],
-                            "credit": f"Foto: {p.get('user', 'Pixabay')} / Pixabay", "source": p.get("pageURL"),
-                            "license": "Pixabay Content License"}
+                            "credit": f"{'Ilustrasi' if ill else 'Foto'}: {p.get('user', 'Pixabay')} / Pixabay", "source": p.get("pageURL"),
+                            "license": "Pixabay Content License", **({"label": "Ilustrasi"} if ill else {})}
             return None
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 429): K.mark_exhausted("pixabay", key, 3600 if e.code == 429 else 86400); continue
@@ -121,13 +123,26 @@ def illustrate(prompt, out_png):
     body = json.dumps({"contents": [{"parts": [{"text": full}]}],
                        "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "4:3"}}}).encode()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{IMG_MODEL}:generateContent"
+    plain = json.dumps({"contents": [{"parts": [{"text": full + " Wide landscape composition, 4:3."}]}],
+                        "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}).encode()
+    import time as _t
+    if K._state().get("gemini-image:all", 0) > _t.time():
+        sys.stderr.write("  [ilustrasi] kuota gambar Gemini nol/habis, dilewati\n"); return None
     for key in K.usable("gemini"):
-        try:
-            d = json.loads(req(url, {"Content-Type": "application/json", "x-goog-api-key": key}, data=body, tries=2))
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:300]
-            if e.code in (401, 403, 429): K.mark_exhausted("gemini-image", key, 6 * 3600); sys.stderr.write(f"  [ilustrasi] {e.code}: {msg}\n"); continue
-            raise
+        d = None
+        for b in (body, plain):
+            try:
+                d = json.loads(req(url, {"Content-Type": "application/json", "x-goog-api-key": key}, data=b, tries=2)); break
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")[:300]; low = msg.lower()
+                if e.code == 400 and ("api key not valid" in low or "api_key_invalid" in low):
+                    K.mark_exhausted("gemini", key, 7 * 86400); sys.stderr.write("  [ilustrasi] key tidak valid, coba key berikutnya\n"); break
+                if e.code == 400 and b is body: sys.stderr.write("  [ilustrasi] 400, coba lagi tanpa imageConfig\n"); continue
+                if e.code == 429 and ("free_tier" in low or "limit: 0" in low or "quota" in low):
+                    K.mark_exhausted("gemini-image", "all", 6 * 3600); sys.stderr.write("  [ilustrasi] kuota gambar Gemini habis (butuh billing), pindah ke Pixabay\n"); return None
+                if e.code in (400, 401, 403, 429): K.mark_exhausted("gemini-image", key, 6 * 3600); sys.stderr.write(f"  [ilustrasi] {e.code}: {msg[:160]}\n"); break
+                raise
+        if d is None: continue
         for part in d.get("candidates", [{}])[0].get("content", {}).get("parts", []):
             if "inlineData" in part:
                 open(out_png, "wb").write(base64.b64decode(part["inlineData"]["data"]))
@@ -157,6 +172,14 @@ def find(q, kind, out, ill):
         try:
             res = illustrate(ill, os.path.join(out, "visual.png")); log.append("Ilustrasi AI: " + ("ok" if res else "gagal"))
         except Exception as e: log.append(f"Ilustrasi AI: gagal ({str(e)[:80]})")
+    if res is None and (q or ill):
+        # cadangan gratis: ilustrasi vektor/gambar Pixabay (berlisensi bebas)
+        for qq in [x for x in (q, " ".join((ill or "").split()[:4])) if x]:
+            try:
+                r = pixabay(qq, "photo", image_type="illustration")
+                if r: res = fetch(r, out); log.append("Ilustrasi Pixabay: ok"); break
+                log.append(f"Ilustrasi Pixabay ({qq[:30]}): tidak ada hasil")
+            except Exception as e: log.append(f"Ilustrasi Pixabay: gagal ({str(e)[:80]})")
     if res:
         res["query"] = q; res["file"] = os.path.basename(res["file"])
         json.dump(res, open(os.path.join(out, "visual.json"), "w"), ensure_ascii=False, indent=1)

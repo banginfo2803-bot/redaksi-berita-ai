@@ -36,6 +36,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "yt-suara"))
 import render as R  # noqa: E402
 
 W, H = 1080, 1920
+MAX_VOICE = 52.0          # detik narasi maksimum (video Shorts harus di bawah 60 dtk)
+MAX_BYTES = 9_300_000     # batas aman upload konektor Google Drive (10 MB per panggilan)
 NEWS_STYLE = ("Read aloud in Indonesian as a sweet, warm and friendly young female news presenter. "
               "Clear and articulate, calm confident pace, light smile in the voice, trustworthy, "
               "not dramatic, not shouting:")
@@ -255,7 +257,12 @@ def build(n, voice=True):
     if voice:
         says = [sc.get("say", "").strip() for sc in n["scenes"]]
         style = n.get("voice_style", NEWS_STYLE) + " Pause for about one second between paragraphs."
-        tts.synth("\n\n".join(says), tmp, style=style)
+        dur = tts.synth("\n\n".join(says), tmp, style=style)
+        if dur > MAX_VOICE:
+            f = min(1.15, dur / MAX_VOICE); fast = tmp.replace(".wav", "_cepat.wav")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-filter:a", f"atempo={f:.3f}", fast], check=True)
+            print(f"  [suara] narasi {dur:.1f} dtk terlalu panjang, dipercepat x{f:.2f}"); tmp = fast
+            if dur / f > MAX_VOICE + 1: print("  PERINGATAN: naskah tetap terlalu panjang. Pangkas naskah ke 70 sampai 90 kata.")
         full = R.load_audio(tmp); segs = split_by_silence(full, k, R.SR)
         if segs is None:
             print("  [suara] jeda antar adegan tidak terdeteksi jelas, dipotong proporsional panjang teks")
@@ -338,6 +345,18 @@ Alternatif:
 """
     open(out, "w", encoding="utf-8").write(txt)
 
+def shrink(out, dur):
+    """Kompres ulang bila file lebih besar dari MAX_BYTES (batas upload Drive), kualitas tetap layak untuk Shorts."""
+    for _ in range(2):
+        size = os.path.getsize(out)
+        if size <= MAX_BYTES: return
+        kbps = int((MAX_BYTES * 8 / 1000) / max(dur, 1) * 0.92) - 128
+        tmp = out + ".kecil.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-c:v", "libx264", "-preset", "medium", "-b:v", f"{kbps}k",
+                        "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, out); print(f"  [ukuran] {size / 1e6:.1f} MB -> {os.path.getsize(out) / 1e6:.1f} MB (batas Drive 10 MB)")
+
 def render_news(n, out, voice=True):
     import pickle
     from concurrent.futures import ProcessPoolExecutor
@@ -354,7 +373,8 @@ def render_news(n, out, voice=True):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out], check=True)
     shutil.rmtree(work, ignore_errors=True)
-    print(f"  {out}  1080x1920  {t:.1f} dtk  {len(scenes)} adegan")
+    shrink(out, t)
+    print(f"  {out}  1080x1920  {t:.1f} dtk  {len(scenes)} adegan  {os.path.getsize(out) / 1e6:.1f} MB")
     if t > 60: print("  PERINGATAN: lebih dari 60 detik. Shorts sebaiknya 30 sampai 50 detik.")
 
 def main():

@@ -66,6 +66,8 @@ def synth(text, out, voice=None, style=None, model=None, retries=6):
                     if e.code in (429, 500, 503) and i < retries - 1:
                         wait = 20 * (i + 1)
                         sys.stderr.write(f"  [tts] {e.code}, tunggu {wait} dtk lalu coba lagi\n"); time.sleep(wait); continue
+                    if e.code == 400 and ("api key not valid" in low or "api_key_invalid" in low):
+                        K.mark_exhausted("gemini", key, 7 * 86400); sys.stderr.write("  [tts] key tidak valid, dilewati, coba key berikutnya\n"); break
                     if e.code in (401, 403):
                         K.mark_exhausted("gemini", key, 24 * 3600); sys.stderr.write(f"  [tts] key ditolak ({e.code}), coba key berikutnya\n"); break
                     raise SystemExit(f"[tts] gagal {e.code}: {msg}")

@@ -18,5 +18,10 @@ Untuk setiap topik yang diberikan:
 - Isi juga: `title` (maks 70 karakter + #shorts), `alt_titles` (2), `description`, `tags` (6-10),
   `hashtags` (3-5, diawali #shorts), `pinned_comment` (ajakan diskusi yang aman, bukan SARA/politik),
   `ig_caption` (3-5 kalimat untuk Instagram, gaya santai), `publish_at`, dan `sources` (media, title, url).
+- Panjang narasi total 70 sampai 90 kata (maks 52 detik suara). Lebih panjang akan dipercepat otomatis dan terdengar terburu-buru.
+- Adegan tentang TOKOH (pejabat, artis, tersangka): `visual.query` menggambarkan TOPIKNYA, bukan orangnya
+  (misal "rice warehouse", "parliament building", "gold bars"), karena foto tokoh tidak ada di stok bebas
+  dan ilustrasi tidak boleh meniru wajah orang nyata. Selalu isi `visual.fallback_emoji` yang relevan (2-3 emoji).
+  Jangan pernah meninggalkan placeholder.
 - Variasikan pembuka dan penutup antar video. Jangan pakai kalimat template yang sama.
 Simpan ke path yang diminta. Kembalikan daftar klaim penting + sumbernya untuk diperiksa.

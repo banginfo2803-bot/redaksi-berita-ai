@@ -91,7 +91,8 @@ Folder kerja: `~/.claude/youtube/berita/<YYYY-MM-DD>/`. Key API dibaca oleh `../
 3. **Periksa fakta** (`berita-pemeriksa`). Naskah tidak lanjut sebelum semua klaim DIDUKUNG.
 4. **Visual** (`berita-visual`): `visual.py --naskah`, lalu periksa dan ganti yang tidak cocok.
 5. **Produksi** (`berita-produksi`): preview, render, carousel. Satu permintaan suara per video.
-   Durasi harus di bawah 60 detik.
+   Durasi harus di bawah 60 detik. Narasi di atas 52 detik dipercepat otomatis (maks x1,15),
+   dan video di atas 9,3 MB dikompres otomatis supaya bisa masuk Drive (batas konektor 10 MB).
 6. **Kirim** (`berita-pengirim`) ke Drive folder "Shorts Berita Viral - Siap Upload" / tanggal:
    `.mp4`, `-thumb.jpg`, `-metadata.txt`, dan subfolder carousel (PNG + caption.txt) untuk topik yang dipilih.
 7. **Laporan.** Tabel: judul, slot tayang, sumber, jenis visual, durasi, suara ya/tidak, link.
@@ -117,7 +118,8 @@ boleh masuk git. Jangan pernah menulis atau menampilkan key di chat, log, atau l
 - **Gemini TTS gratis sekitar 10 permintaan per hari** per project. 1 video = 1 permintaan.
   Kalau semua key habis, render dengan `--no-voice`, beri tanda `(TANPA SUARA)`, dan laporkan.
   Untuk produksi stabil, aktifkan billing di Google AI Studio.
-- Ilustrasi Gemini (`gemini-2.5-flash-image`) bisa tidak tersedia di tier gratis. Kalau gagal,
+- Ilustrasi Gemini (`gemini-2.5-flash-image`) **tidak punya kuota gratis** (perlu billing). visual.py otomatis
+  melewatinya dan memakai **ilustrasi Pixabay** (gratis, berlisensi bebas). Kalau itu juga gagal,
   pakai foto/video Pixabay atau kartu motion graphic, dan laporkan.
 - Wikimedia sering membatasi permintaan dari server cloud. Gagal mencari foto bukan alasan
   menghentikan putaran.
