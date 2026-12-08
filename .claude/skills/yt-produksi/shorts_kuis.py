@@ -43,7 +43,20 @@ def build(R, q, W, H, voice, base_dir=None):
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     base_dir = base_dir or q.get("_dir") or "."
 
-    def say(text, style):
+    voice_dir = q.get("voice_dir")
+    import numpy as _np, glob as _glob
+
+    def mine(key):
+        """Rekaman suara sendiri: <voice_dir>/<key>.(wav|mp3|m4a|ogg|aac|flac|opus). Dinormalkan volumenya."""
+        for ext in ("wav", "mp3", "m4a", "ogg", "aac", "flac", "opus", "mp4"):
+            p = os.path.join(voice_dir, f"{key}.{ext}")
+            if os.path.exists(p):
+                a = R._trim(R.load_audio(p)); rms = float(_np.sqrt(_np.mean(a ** 2)) + 1e-9)
+                a = a * min(0.12 / rms, 0.95 / (float(_np.max(_np.abs(a))) + 1e-9)); return a
+        print(f"  [suara] file {key} tidak ada di {voice_dir}, adegan dibuat tanpa suara baris ini"); return None
+
+    def say(text, style, key=None):
+        if voice_dir: return mine(key)
         if not voice or not text: return None
         if "gemini-3" in tts.profile().get("model", ""): style = TAGS.get(style, style)
         tts.synth(text, tmp, style=style)
@@ -52,10 +65,10 @@ def build(R, q, W, H, voice, base_dir=None):
     items = q["shorts_items"]; total = len(items); scenes = []
     for n, it in enumerate(items, 1):
         taruhan = bool(it.get("taruhan"))
-        sq = say(it["say_q"], STYLE_TARUHAN if taruhan else STYLE_Q)
-        sa = say(it["say_a"], STYLE_A)
+        sq = say(it["say_q"], STYLE_TARUHAN if taruhan else STYLE_Q, f"q{n}_soal")
+        sa = say(it["say_a"], STYLE_A, f"q{n}_jawab")
         scenes.append(scene_q(R, W, H, q, it, n, total, sq, sa, base_dir))
-    scenes.append(scene_out(R, W, H, q, say(q["shorts_outro"], STYLE_OUT)))
+    scenes.append(scene_out(R, W, H, q, say(q["shorts_outro"], STYLE_OUT, "penutup")))
     return scenes
 
 

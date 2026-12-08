@@ -538,7 +538,7 @@ def thumbnail(q, out):
 def main():
     a = sys.argv[1:]
     if not a or not os.path.exists(a[0]): print(__doc__); sys.exit(1)
-    src = a[0]; q = json.load(open(src, encoding="utf-8")); q["_dir"] = os.path.dirname(os.path.abspath(src)); THEME.update(q.get("theme", {}))
+    src = a[0]; q = json.load(open(src, encoding="utf-8")); q["_dir"] = os.path.dirname(os.path.abspath(src)); q["voice_dir"] = os.path.abspath(a[a.index("--voice-dir") + 1]) if "--voice-dir" in a else None; THEME.update(q.get("theme", {}))
     base = os.path.splitext(src)[0]; voice = "--no-voice" not in a
     if "--preview" in a:
         cd = int(q.get("countdown", 5)); lv = q["levels"][0]; it = lv["questions"][0]

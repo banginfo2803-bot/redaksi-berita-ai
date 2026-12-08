@@ -1,0 +1,339 @@
+NASKAH SUARA KUIS SHORTS FOTO A/B
+Panduan rekaman lengkap: teks persis, ekspresi, gaya, tempo, dan jeda.
+
+=== A. PERSIAPAN SEBELUM REKAM ===
+- Rekam di ruangan sepi dan empuk (kamar dengan kasur, bantal, atau lemari baju). Matikan kipas dan AC.
+- Mikrofon HP atau headset cukup. Jarak mulut ke mikrofon sekitar sejengkal (15 cm). Posisi sedikit ke samping supaya huruf P dan B tidak meletup.
+- Berdiri atau duduk tegak, tersenyum sepanjang rekaman. Senyum terdengar di suara dan itu kunci gaya kuis.
+- Rekam SETIAP BARIS sebagai file terpisah. Beri nama file persis sesuai ID di tabel (contoh: q1_soal.m4a). Format apa saja boleh: m4a, mp3, wav, ogg.
+- Mulai bicara setelah jeda sekitar setengah detik dan tahan diam setengah detik di akhir. Aku yang memotong heningnya otomatis.
+- Tanpa musik dan tanpa suara lain. Musik, efek bunyi, dan hitung mundur ditambahkan oleh video.
+- Satu baris, beberapa kali ambil. Kirim hanya yang terbaik. Kalau salah ucap, ulangi seluruh baris, jangan disambung.
+- Volume bicara: normal sampai agak lantang. Aku menyamakan volume otomatis, jadi tidak perlu berteriak.
+- Kalimat yang dibaca persis seperti di kolom TEKS. Ejaan seperti 'Baksooo' berarti vokal akhir dipanjangkan.
+- Jangan membaca keterangan dalam tanda kurung atau tulisan Ekspresi. Itu hanya petunjuk.
+
+=== B. PETA GAYA PER LEVEL ===
+Soal 1. LEVEL MUDAH. Mood: ceria, hangat, santai, energi 7 dari 10.
+Soal 2. LEVEL SEDANG. Mood: penasaran dan menggoda, energi 8 dari 10.
+Soal 3. LEVEL SULIT. Mood: menantang, pura-pura serius sambil tetap tersenyum, energi 8 dari 10.
+Soal 4. SOAL TARUHAN. Mood: dramatis seperti pembawa acara game show, mulai pelan lalu naik, energi 6 naik ke 10.
+Aturan tempo umum: cepat dan renyah seperti presenter kuis anak muda, sekitar 3 kata per detik. Tidak ada jeda panjang di tengah kalimat. Pertanyaan selalu diakhiri nada naik, jawaban diakhiri nada turun puas.
+Batas durasi: baris soal 4 sampai 8 detik, baris jawaban 2 sampai 5 detik, penutup 5 sampai 7 detik. Video menyesuaikan, tapi jangan lebih dari 9 detik per baris.
+
+=== C. PENUTUP (REKAM SEKALI, DIPAKAI SEMUA VIDEO) ===
+ID file: penutup (satu file untuk semua video)
+TEKS: Kamu bener berapa soal? Tulis skormu di komentar, terus tantang temanmu!
+Ekspresi: hangat, akrab, tersenyum, seperti ngobrol dengan teman. 'Kamu bener berapa soal' naik penasaran. 'Tulis skormu di komentar' lebih pelan dan jelas, tekan 'komentar'. 'Terus tantang temanmu' paling ceria, nada naik, berhenti tegas. Target 5 sampai 7 detik.
+
+=== D. NASKAH PER VIDEO ===
+Tiap video punya 8 baris (soal 1 sampai 4, masing-masing satu baris soal dan satu baris jawaban). Prioritas: kalau mau mulai dulu, kerjakan video nomor 1, lalu kirim, aku render, baru lanjut.
+
+----- VIDEO 1: KUIS MAKANAN NUSANTARA -----
+Tema: sate, bakso, pisang goreng, es cendol
+Folder rekaman: makanan-1
+
+[1] MUDAH  (Mood: ceria, hangat, santai, energi 7 dari 10)
+  ID file: q1_soal   |   Target: 5.3 detik
+  TEKS LENGKAP: Soal satu, level gampang! Mana yang sate? Atas atau bawah? Ayo cepat tebak!
+    1. "Soal satu, level gampang!"
+       Ekspresi: Buka dengan senyum lebar, nada riang naik. 'Soal satu' cepat dan cerah, 'level gampang' turun sedikit, santai dan menggoda. Tekan kata 'gampang'.
+    2. "Mana yang sate?"
+       Ekspresi: Penasaran, nada naik di akhir. Kata kuncinya (nama jawaban) diperlambat sedikit dan ditekan.
+    3. "Atas atau bawah?"
+       Ekspresi: Cepat. 'Atas' nada naik, 'bawah' nada turun, seperti menimbang dua pilihan. Tangan kamu boleh bergerak naik turun saat rekam.
+    4. "Ayo cepat tebak!"
+       Ekspresi: Energi puncak soal ini. Volume naik sedikit, ritme cepat, tutup tegas dan berhenti rapat. Jangan menyisakan napas panjang di akhir.
+  ID file: q1_jawab   |   Target: 2.9 detik
+  TEKS LENGKAP: Sate! Yang atas dong, gampang kan?
+    1. "Sate!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks. Ini bagian paling keras dan paling cerah, tetap jernih, jangan berteriak.
+    2. "Yang atas dong, gampang kan?"
+       Ekspresi: Pasti dan bangga, sedikit menggoda. 'Dong' ditekan, tutup dengan tawa kecil kalau terasa natural.
+
+[2] SEDANG  (Mood: penasaran dan menggoda, energi 8 dari 10)
+  ID file: q2_soal   |   Target: 4.2 detik
+  TEKS LENGKAP: Soal dua! Sekarang mana yang bakso? Hayo, hati hati ya!
+    1. "Soal dua!"
+       Ekspresi: Energi baru, seolah baru menyalakan lampu panggung. 'Soal dua' pendek dan tegas, nada naik di akhir.
+    2. "Sekarang mana yang bakso?"
+       Ekspresi: 'Sekarang' ditarik sedikit, lalu pertanyaan penasaran dengan senyum miring. Nama jawaban ditekan, nada naik di ujung.
+    3. "Hayo, hati hati ya!"
+       Ekspresi: Setengah berbisik seperti memperingatkan sambil tersenyum. 'Hati hati' ditekan dan diperlambat, 'ya' naik ringan.
+  ID file: q2_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Baksooo! Yang bawah! Tadi ada yang pilih atas?
+    1. "Baksooo!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks, nada naik tinggi lalu turun puas.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah. 'Atas' atau 'bawah' ditekan, boleh sambil menunjuk dengan tangan.
+    3. "Tadi ada yang pilih atas?"
+       Ekspresi: Meledek ramah dan penasaran. Nada naik di akhir, senyum terdengar.
+
+[3] SULIT  (Mood: menantang, pura-pura serius sambil tetap tersenyum, energi 8 dari 10)
+  ID file: q3_soal   |   Target: 5.3 detik
+  TEKS LENGKAP: Soal tiga, mulai susah nih! Dua duanya gorengan, tapi mana yang pisang goreng?
+    1. "Soal tiga, mulai susah nih!"
+       Ekspresi: Nada turun ke serius main-main. 'Mulai susah nih' dengan senyum yang terdengar, tekan 'susah', ambil napas kecil sebelum 'nih'.
+    2. "Dua duanya gorengan, tapi mana yang pisang goreng?"
+       Ekspresi: Bagian pertama pelan dan jelas seperti menimbang. Lalu 'tapi' ditekan, nama jawaban diperlambat, naik tajam di akhir sebagai tantangan.
+  ID file: q3_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Pisang goreeeng! Yang bawah! Yang atas itu samosa!
+    1. "Pisang goreeeng!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah, tekan kata atas atau bawah.
+    3. "Yang atas itu samosa!"
+       Ekspresi: Menjelaskan dengan nada 'tuh kan', puas dan sedikit pamer. Kata terakhir ditekan.
+
+[4] TARUHAN  (Mood: dramatis seperti pembawa acara game show, mulai pelan lalu naik, energi 6 naik ke 10)
+  ID file: q4_soal   |   Target: 4.9 detik
+  TEKS LENGKAP: Soal taruhan! Ini yang paling susah. Mana yang es cendol? Berani jawab?
+    1. "Soal taruhan!"
+       Ekspresi: Pelan, berat, dramatis seperti membuka acara tebak berhadiah. Tarik 'taruhan' sedikit lebih panjang. Jeda 0,3 detik sesudahnya.
+    2. "Ini yang paling susah."
+       Ekspresi: Bisikan dalam, lambat, setengah menahan napas. Tekan 'paling susah'. Jeda 0,4 detik sebelum kalimat berikutnya.
+    3. "Mana yang es cendol?"
+       Ekspresi: Mulai naik pelan, penuh ketegangan. Nama jawaban ditekan dan diperlambat.
+    4. "Berani jawab?"
+       Ekspresi: Menantang, tersenyum miring, volume naik. Akhiri tegas dan naik pada 'jawab'.
+  ID file: q4_jawab   |   Target: 4.2 detik
+  TEKS LENGKAP: Es cendooool! Yang bawah! Kalau kamu benar, kamu hebat banget!
+    1. "Es cendooool!"
+       Ekspresi: Ledakan terbesar di video ini. Panjangkan vokal akhir sesuai ejaan di teks, volume maksimal yang masih jernih, nada naik tinggi.
+    2. "Yang bawah!"
+       Ekspresi: Tegas dan mantap sebagai penunjuk arah.
+    3. "Kalau kamu benar, kamu hebat banget!"
+       Ekspresi: Hangat dan memuji, seperti memberi tepuk tangan untuk penonton. Tekan 'hebat banget' dan tersenyum lebar.
+
+----- VIDEO 2: KUIS CAMILAN MANIS -----
+Tema: lolipop, permen kapas, gummy bear, gummy worm
+Folder rekaman: camilan-1
+
+[1] MUDAH  (Mood: ceria, hangat, santai, energi 7 dari 10)
+  ID file: q1_soal   |   Target: 5.6 detik
+  TEKS LENGKAP: Soal satu, level gampang! Mana yang permen lolipop? Atas atau bawah? Ayo cepat tebak!
+    1. "Soal satu, level gampang!"
+       Ekspresi: Buka dengan senyum lebar, nada riang naik. 'Soal satu' cepat dan cerah, 'level gampang' turun sedikit, santai dan menggoda. Tekan kata 'gampang'.
+    2. "Mana yang permen lolipop?"
+       Ekspresi: Penasaran, nada naik di akhir. Kata kuncinya (nama jawaban) diperlambat sedikit dan ditekan.
+    3. "Atas atau bawah?"
+       Ekspresi: Cepat. 'Atas' nada naik, 'bawah' nada turun, seperti menimbang dua pilihan. Tangan kamu boleh bergerak naik turun saat rekam.
+    4. "Ayo cepat tebak!"
+       Ekspresi: Energi puncak soal ini. Volume naik sedikit, ritme cepat, tutup tegas dan berhenti rapat. Jangan menyisakan napas panjang di akhir.
+  ID file: q1_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Lolipop! Yang atas dong, yang warna warni itu!
+    1. "Lolipop!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks. Ini bagian paling keras dan paling cerah, tetap jernih, jangan berteriak.
+    2. "Yang atas dong, yang warna warni itu!"
+       Ekspresi: Pasti dan bangga, sedikit menggoda. 'Dong' ditekan, tutup dengan tawa kecil kalau terasa natural.
+
+[2] SEDANG  (Mood: penasaran dan menggoda, energi 8 dari 10)
+  ID file: q2_soal   |   Target: 4.6 detik
+  TEKS LENGKAP: Soal dua! Sekarang mana yang permen kapas? Hayo, hati hati ya!
+    1. "Soal dua!"
+       Ekspresi: Energi baru, seolah baru menyalakan lampu panggung. 'Soal dua' pendek dan tegas, nada naik di akhir.
+    2. "Sekarang mana yang permen kapas?"
+       Ekspresi: 'Sekarang' ditarik sedikit, lalu pertanyaan penasaran dengan senyum miring. Nama jawaban ditekan, nada naik di ujung.
+    3. "Hayo, hati hati ya!"
+       Ekspresi: Setengah berbisik seperti memperingatkan sambil tersenyum. 'Hati hati' ditekan dan diperlambat, 'ya' naik ringan.
+  ID file: q2_jawab   |   Target: 3.9 detik
+  TEKS LENGKAP: Permen kapas! Yang bawah! Tadi ada yang pilih popcorn?
+    1. "Permen kapas!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks, nada naik tinggi lalu turun puas.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah. 'Atas' atau 'bawah' ditekan, boleh sambil menunjuk dengan tangan.
+    3. "Tadi ada yang pilih popcorn?"
+       Ekspresi: Meledek ramah dan penasaran. Nada naik di akhir, senyum terdengar.
+
+[3] SULIT  (Mood: menantang, pura-pura serius sambil tetap tersenyum, energi 8 dari 10)
+  ID file: q3_soal   |   Target: 5.6 detik
+  TEKS LENGKAP: Soal tiga, mulai susah nih! Dua duanya permen kecil, tapi mana yang gummy bear?
+    1. "Soal tiga, mulai susah nih!"
+       Ekspresi: Nada turun ke serius main-main. 'Mulai susah nih' dengan senyum yang terdengar, tekan 'susah', ambil napas kecil sebelum 'nih'.
+    2. "Dua duanya permen kecil, tapi mana yang gummy bear?"
+       Ekspresi: Bagian pertama pelan dan jelas seperti menimbang. Lalu 'tapi' ditekan, nama jawaban diperlambat, naik tajam di akhir sebagai tantangan.
+  ID file: q3_jawab   |   Target: 3.9 detik
+  TEKS LENGKAP: Gummy beaar! Yang atas! Yang bawah itu jelly bean!
+    1. "Gummy beaar!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks.
+    2. "Yang atas!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah, tekan kata atas atau bawah.
+    3. "Yang bawah itu jelly bean!"
+       Ekspresi: Menjelaskan dengan nada 'tuh kan', puas dan sedikit pamer. Kata terakhir ditekan.
+
+[4] TARUHAN  (Mood: dramatis seperti pembawa acara game show, mulai pelan lalu naik, energi 6 naik ke 10)
+  ID file: q4_soal   |   Target: 6.0 detik
+  TEKS LENGKAP: Soal taruhan! Ini yang paling susah. Mana yang gummy worm, si permen cacing? Berani jawab?
+    1. "Soal taruhan!"
+       Ekspresi: Pelan, berat, dramatis seperti membuka acara tebak berhadiah. Tarik 'taruhan' sedikit lebih panjang. Jeda 0,3 detik sesudahnya.
+    2. "Ini yang paling susah."
+       Ekspresi: Bisikan dalam, lambat, setengah menahan napas. Tekan 'paling susah'. Jeda 0,4 detik sebelum kalimat berikutnya.
+    3. "Mana yang gummy worm, si permen cacing?"
+       Ekspresi: Mulai naik pelan, penuh ketegangan. Nama jawaban ditekan dan diperlambat.
+    4. "Berani jawab?"
+       Ekspresi: Menantang, tersenyum miring, volume naik. Akhiri tegas dan naik pada 'jawab'.
+  ID file: q4_jawab   |   Target: 4.2 detik
+  TEKS LENGKAP: Gummy woorm! Yang atas! Kalau kamu benar, kamu hebat banget!
+    1. "Gummy woorm!"
+       Ekspresi: Ledakan terbesar di video ini. Panjangkan vokal akhir sesuai ejaan di teks, volume maksimal yang masih jernih, nada naik tinggi.
+    2. "Yang atas!"
+       Ekspresi: Tegas dan mantap sebagai penunjuk arah.
+    3. "Kalau kamu benar, kamu hebat banget!"
+       Ekspresi: Hangat dan memuji, seperti memberi tepuk tangan untuk penonton. Tekan 'hebat banget' dan tersenyum lebar.
+
+----- VIDEO 3: KUIS TEMPAT TERKENAL -----
+Tema: Monas, Jam Gadang, Gunung Bromo, Candi Borobudur
+Folder rekaman: tempat-1
+
+[1] MUDAH  (Mood: ceria, hangat, santai, energi 7 dari 10)
+  ID file: q1_soal   |   Target: 5.3 detik
+  TEKS LENGKAP: Soal satu, level gampang! Mana yang Monas? Atas atau bawah? Ayo cepat tebak!
+    1. "Soal satu, level gampang!"
+       Ekspresi: Buka dengan senyum lebar, nada riang naik. 'Soal satu' cepat dan cerah, 'level gampang' turun sedikit, santai dan menggoda. Tekan kata 'gampang'.
+    2. "Mana yang Monas?"
+       Ekspresi: Penasaran, nada naik di akhir. Kata kuncinya (nama jawaban) diperlambat sedikit dan ditekan.
+    3. "Atas atau bawah?"
+       Ekspresi: Cepat. 'Atas' nada naik, 'bawah' nada turun, seperti menimbang dua pilihan. Tangan kamu boleh bergerak naik turun saat rekam.
+    4. "Ayo cepat tebak!"
+       Ekspresi: Energi puncak soal ini. Volume naik sedikit, ritme cepat, tutup tegas dan berhenti rapat. Jangan menyisakan napas panjang di akhir.
+  ID file: q1_jawab   |   Target: 3.2 detik
+  TEKS LENGKAP: Monas! Yang atas dong, tugu kebanggaan Jakarta!
+    1. "Monas!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks. Ini bagian paling keras dan paling cerah, tetap jernih, jangan berteriak.
+    2. "Yang atas dong, tugu kebanggaan Jakarta!"
+       Ekspresi: Pasti dan bangga, sedikit menggoda. 'Dong' ditekan, tutup dengan tawa kecil kalau terasa natural.
+
+[2] SEDANG  (Mood: penasaran dan menggoda, energi 8 dari 10)
+  ID file: q2_soal   |   Target: 4.6 detik
+  TEKS LENGKAP: Soal dua! Sekarang mana yang Jam Gadang? Hayo, hati hati ya!
+    1. "Soal dua!"
+       Ekspresi: Energi baru, seolah baru menyalakan lampu panggung. 'Soal dua' pendek dan tegas, nada naik di akhir.
+    2. "Sekarang mana yang Jam Gadang?"
+       Ekspresi: 'Sekarang' ditarik sedikit, lalu pertanyaan penasaran dengan senyum miring. Nama jawaban ditekan, nada naik di ujung.
+    3. "Hayo, hati hati ya!"
+       Ekspresi: Setengah berbisik seperti memperingatkan sambil tersenyum. 'Hati hati' ditekan dan diperlambat, 'ya' naik ringan.
+  ID file: q2_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Jam Gadang! Yang bawah! Menara jam dari Bukittinggi!
+    1. "Jam Gadang!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks, nada naik tinggi lalu turun puas.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah. 'Atas' atau 'bawah' ditekan, boleh sambil menunjuk dengan tangan.
+    3. "Menara jam dari Bukittinggi!"
+       Ekspresi: Meledek ramah dan penasaran. Nada naik di akhir, senyum terdengar.
+
+[3] SULIT  (Mood: menantang, pura-pura serius sambil tetap tersenyum, energi 8 dari 10)
+  ID file: q3_soal   |   Target: 5.3 detik
+  TEKS LENGKAP: Soal tiga, mulai susah nih! Dua duanya gunung cantik, tapi mana yang Bromo?
+    1. "Soal tiga, mulai susah nih!"
+       Ekspresi: Nada turun ke serius main-main. 'Mulai susah nih' dengan senyum yang terdengar, tekan 'susah', ambil napas kecil sebelum 'nih'.
+    2. "Dua duanya gunung cantik, tapi mana yang Bromo?"
+       Ekspresi: Bagian pertama pelan dan jelas seperti menimbang. Lalu 'tapi' ditekan, nama jawaban diperlambat, naik tajam di akhir sebagai tantangan.
+  ID file: q3_jawab   |   Target: 4.2 detik
+  TEKS LENGKAP: Bromooo! Yang bawah! Yang atas itu Gunung Fuji dari Jepang!
+    1. "Bromooo!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah, tekan kata atas atau bawah.
+    3. "Yang atas itu Gunung Fuji dari Jepang!"
+       Ekspresi: Menjelaskan dengan nada 'tuh kan', puas dan sedikit pamer. Kata terakhir ditekan.
+
+[4] TARUHAN  (Mood: dramatis seperti pembawa acara game show, mulai pelan lalu naik, energi 6 naik ke 10)
+  ID file: q4_soal   |   Target: 4.9 detik
+  TEKS LENGKAP: Soal taruhan! Ini yang paling susah. Mana yang Candi Borobudur? Berani jawab?
+    1. "Soal taruhan!"
+       Ekspresi: Pelan, berat, dramatis seperti membuka acara tebak berhadiah. Tarik 'taruhan' sedikit lebih panjang. Jeda 0,3 detik sesudahnya.
+    2. "Ini yang paling susah."
+       Ekspresi: Bisikan dalam, lambat, setengah menahan napas. Tekan 'paling susah'. Jeda 0,4 detik sebelum kalimat berikutnya.
+    3. "Mana yang Candi Borobudur?"
+       Ekspresi: Mulai naik pelan, penuh ketegangan. Nama jawaban ditekan dan diperlambat.
+    4. "Berani jawab?"
+       Ekspresi: Menantang, tersenyum miring, volume naik. Akhiri tegas dan naik pada 'jawab'.
+  ID file: q4_jawab   |   Target: 3.9 detik
+  TEKS LENGKAP: Boroboduuur! Yang bawah! Kalau kamu benar, kamu hebat banget!
+    1. "Boroboduuur!"
+       Ekspresi: Ledakan terbesar di video ini. Panjangkan vokal akhir sesuai ejaan di teks, volume maksimal yang masih jernih, nada naik tinggi.
+    2. "Yang bawah!"
+       Ekspresi: Tegas dan mantap sebagai penunjuk arah.
+    3. "Kalau kamu benar, kamu hebat banget!"
+       Ekspresi: Hangat dan memuji, seperti memberi tepuk tangan untuk penonton. Tekan 'hebat banget' dan tersenyum lebar.
+
+----- VIDEO 4: KUIS TEBAK HEWAN -----
+Tema: jerapah, orangutan, kuda nil, tapir
+Folder rekaman: hewan-1
+
+[1] MUDAH  (Mood: ceria, hangat, santai, energi 7 dari 10)
+  ID file: q1_soal   |   Target: 5.3 detik
+  TEKS LENGKAP: Soal satu, level gampang! Mana yang jerapah? Atas atau bawah? Ayo cepat tebak!
+    1. "Soal satu, level gampang!"
+       Ekspresi: Buka dengan senyum lebar, nada riang naik. 'Soal satu' cepat dan cerah, 'level gampang' turun sedikit, santai dan menggoda. Tekan kata 'gampang'.
+    2. "Mana yang jerapah?"
+       Ekspresi: Penasaran, nada naik di akhir. Kata kuncinya (nama jawaban) diperlambat sedikit dan ditekan.
+    3. "Atas atau bawah?"
+       Ekspresi: Cepat. 'Atas' nada naik, 'bawah' nada turun, seperti menimbang dua pilihan. Tangan kamu boleh bergerak naik turun saat rekam.
+    4. "Ayo cepat tebak!"
+       Ekspresi: Energi puncak soal ini. Volume naik sedikit, ritme cepat, tutup tegas dan berhenti rapat. Jangan menyisakan napas panjang di akhir.
+  ID file: q1_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Jerapah! Yang atas dong, yang lehernya panjang itu!
+    1. "Jerapah!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks. Ini bagian paling keras dan paling cerah, tetap jernih, jangan berteriak.
+    2. "Yang atas dong, yang lehernya panjang itu!"
+       Ekspresi: Pasti dan bangga, sedikit menggoda. 'Dong' ditekan, tutup dengan tawa kecil kalau terasa natural.
+
+[2] SEDANG  (Mood: penasaran dan menggoda, energi 8 dari 10)
+  ID file: q2_soal   |   Target: 4.2 detik
+  TEKS LENGKAP: Soal dua! Sekarang mana yang orangutan? Hayo, hati hati ya!
+    1. "Soal dua!"
+       Ekspresi: Energi baru, seolah baru menyalakan lampu panggung. 'Soal dua' pendek dan tegas, nada naik di akhir.
+    2. "Sekarang mana yang orangutan?"
+       Ekspresi: 'Sekarang' ditarik sedikit, lalu pertanyaan penasaran dengan senyum miring. Nama jawaban ditekan, nada naik di ujung.
+    3. "Hayo, hati hati ya!"
+       Ekspresi: Setengah berbisik seperti memperingatkan sambil tersenyum. 'Hati hati' ditekan dan diperlambat, 'ya' naik ringan.
+  ID file: q2_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Orangutan! Yang bawah! Tadi ada yang pilih gorila?
+    1. "Orangutan!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks, nada naik tinggi lalu turun puas.
+    2. "Yang bawah!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah. 'Atas' atau 'bawah' ditekan, boleh sambil menunjuk dengan tangan.
+    3. "Tadi ada yang pilih gorila?"
+       Ekspresi: Meledek ramah dan penasaran. Nada naik di akhir, senyum terdengar.
+
+[3] SULIT  (Mood: menantang, pura-pura serius sambil tetap tersenyum, energi 8 dari 10)
+  ID file: q3_soal   |   Target: 5.6 detik
+  TEKS LENGKAP: Soal tiga, mulai susah nih! Dua duanya hewan besar, tapi mana yang kuda nil?
+    1. "Soal tiga, mulai susah nih!"
+       Ekspresi: Nada turun ke serius main-main. 'Mulai susah nih' dengan senyum yang terdengar, tekan 'susah', ambil napas kecil sebelum 'nih'.
+    2. "Dua duanya hewan besar, tapi mana yang kuda nil?"
+       Ekspresi: Bagian pertama pelan dan jelas seperti menimbang. Lalu 'tapi' ditekan, nama jawaban diperlambat, naik tajam di akhir sebagai tantangan.
+  ID file: q3_jawab   |   Target: 3.6 detik
+  TEKS LENGKAP: Kuda niiil! Yang atas! Yang bawah itu badak!
+    1. "Kuda niiil!"
+       Ekspresi: Ledakan senang seperti mengumumkan pemenang. Panjangkan vokal akhir sesuai ejaan di teks.
+    2. "Yang atas!"
+       Ekspresi: Mantap dan tegas sebagai penunjuk arah, tekan kata atas atau bawah.
+    3. "Yang bawah itu badak!"
+       Ekspresi: Menjelaskan dengan nada 'tuh kan', puas dan sedikit pamer. Kata terakhir ditekan.
+
+[4] TARUHAN  (Mood: dramatis seperti pembawa acara game show, mulai pelan lalu naik, energi 6 naik ke 10)
+  ID file: q4_soal   |   Target: 4.6 detik
+  TEKS LENGKAP: Soal taruhan! Ini yang paling susah. Mana yang tapir? Berani jawab?
+    1. "Soal taruhan!"
+       Ekspresi: Pelan, berat, dramatis seperti membuka acara tebak berhadiah. Tarik 'taruhan' sedikit lebih panjang. Jeda 0,3 detik sesudahnya.
+    2. "Ini yang paling susah."
+       Ekspresi: Bisikan dalam, lambat, setengah menahan napas. Tekan 'paling susah'. Jeda 0,4 detik sebelum kalimat berikutnya.
+    3. "Mana yang tapir?"
+       Ekspresi: Mulai naik pelan, penuh ketegangan. Nama jawaban ditekan dan diperlambat.
+    4. "Berani jawab?"
+       Ekspresi: Menantang, tersenyum miring, volume naik. Akhiri tegas dan naik pada 'jawab'.
+  ID file: q4_jawab   |   Target: 3.9 detik
+  TEKS LENGKAP: Taapiiir! Yang bawah! Kalau kamu benar, kamu hebat banget!
+    1. "Taapiiir!"
+       Ekspresi: Ledakan terbesar di video ini. Panjangkan vokal akhir sesuai ejaan di teks, volume maksimal yang masih jernih, nada naik tinggi.
+    2. "Yang bawah!"
+       Ekspresi: Tegas dan mantap sebagai penunjuk arah.
+    3. "Kalau kamu benar, kamu hebat banget!"
+       Ekspresi: Hangat dan memuji, seperti memberi tepuk tangan untuk penonton. Tekan 'hebat banget' dan tersenyum lebar.
+
+=== E. CARA MENGIRIM ===
+- Kirim file lewat chat sesi ini (lampirkan), atau upload ke folder Google Drive 'Suara Kuis (rekaman)' di dalam folder Shorts Berita Viral, lalu kabari aku.
+- Mulai dari penutup dan video nomor 1 supaya aku bisa cek hasil dan memberi masukan kalau ada yang perlu diulang.
+- Setelah file lengkap, aku render video dengan suaramu, cek frame dan audio, lalu kirim lagi ke Drive dan email.

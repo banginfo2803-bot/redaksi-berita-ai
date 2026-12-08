@@ -56,3 +56,8 @@ Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita
 - Model 3.x membacakan kalimat petunjuk gaya, jadi `shorts_kuis.py` memakai tag pendek `[excited, fast, playful]` untuk model "gemini-3...". `tts.py` kini menunggu batas per menit (3 per menit) alih-alih menandai key habis.
 - `~/.claude/youtube/suara.json` (salinan lokal) dan `data/suara.json` harus sama. Model default dikembalikan ke gemini-2.5-flash-preview-tts.
 - Agar bisa lebih dari 10 baris per hari: tambahkan beberapa key Gemini ke variabel GEMINI_API_KEYS (dipisah koma), atau aktifkan billing. Jangan lewat Network secrets.
+
+## Suara dari rekaman sendiri (voice-over manual)
+- `render.py ... --shorts 4 --voice-dir <folder>` memakai rekaman user alih-alih TTS. File per baris: q1_soal, q1_jawab, ..., q4_jawab, penutup (wav, mp3, m4a, ogg, aac, flac, opus). Volume dinormalkan dan hening tepi dipotong otomatis. Baris yang tidak ada dibuat tanpa suara.
+- Naskah ekspresi lengkap: `data/kuis/NASKAH-SUARA-KUIS.txt` (juga Google Doc di Drive). Folder penerima rekaman di Drive: "Suara Kuis (rekaman)".
+- Alur: user kirim rekaman, render per video (`--voice-dir` ke folder rekaman video itu), cek frame dan audio, unggah ke Drive, email.
