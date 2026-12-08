@@ -38,3 +38,10 @@ Lalu di Claude Code ketik: `jalankan yt-berita`.
 
 ## Aturan yang tidak boleh dilanggar
 Fakta hanya dari sumber (min. 2 media). Tanpa foto atau video milik media berita atau media sosial. Tidak ada yang dipublikasikan otomatis. Key tidak pernah ditulis di chat, log, atau git.
+
+
+## Kuis Shorts foto A/B (terbaru)
+- Format baru meniru POLA channel referensi: dua foto bertumpuk (A atas, B bawah), bar waktu, foto salah memudar, foto benar hijau + konfeti. Tanpa emoji.
+- `shorts_kuis.py` (layout), `gen_assets.py` (SFX + musik latar buatan sendiri, mp3 di `data/assets`), foto Pixabay di `data/kuis/img/makanan-1` (kredit di credits.json).
+- Render: `python3 .claude/skills/yt-produksi/render.py data/kuis/makanan-1.json --shorts 4`
+- BLOKIR: suara. Network secret Gemini yang disimpan lewat form memakai header Authorization, padahal Gemini butuh x-goog-api-key, sehingga SEMUA key Gemini kena 401. Hapus secret "Gemini API key cadangan (TTS)" di pengaturan environment, lalu key lama (env GEMINI_API_KEYS) dipakai lagi. Kuota harian key lama tadi habis, jadi tambahkan key baru ke variabel GEMINI_API_KEYS (dipisah koma), bukan ke Network secrets.

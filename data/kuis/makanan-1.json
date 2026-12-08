@@ -1,36 +1,222 @@
 {
-  "title": "Tebak Makanan Indonesia dari Emoji 🍢🍲🥞 Mudah, Sedang, Sulit",
-  "hello": "Halo, teman-teman!",
-  "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
-  "badge": "Kuis Makanan Nusantara", "badge_emoji": "🍽️", "cover": "🍢 + 🐔 = ❓",
-  "prompt_small": "Gabungan emoji ini jadi", "prompt_big": "Makanan [Apa?]",
-  "outro_small": "Kamu bisa tebak", "outro_big": "Berapa [Soal?]",
-  "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
-  "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
-  "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
-  "shorts_outro": "Skormu berapa dari empat? Tulis di komentar ya!",
-  "countdown": 4,
-  "lines": {"question": "Soal nomor {n}.", "answer": "Jawabannya, {a}!"},
-  "thumb": {"emoji": "🍢 + 🐔 = ❓", "text": "Tebak [Makanan?]"},
-  "theme": {"blue1": "#FF7A1F", "blue2": "#FFC38A", "pill": "#F2620C"},
-  "levels": [
-    {"name": "Mudah", "kicker": "Pemanasan dulu,", "say": "Level mudah! Pemanasan dulu ya.", "questions": [
-      {"q": "🐟 + 🔥", "a": "Ikan Bakar", "hint": "Lauk"},
-      {"q": "🍌 + 🍳", "a": "Pisang Goreng", "hint": "Jajanan", "shorts": true},
-      {"q": "🍢 + 🐔", "a": "Sate Ayam", "hint": "Makanan"},
-      {"q": "🧊 + 🍵", "a": "Es Teh", "hint": "Minuman"}
-    ]},
-    {"name": "Sedang", "kicker": "Mulai seru,", "say": "Level sedang! Mulai seru nih.", "questions": [
-      {"q": "🍲 + 🐔", "a": "Soto Ayam", "hint": "Berkuah"},
-      {"q": "🥗 + 🥜", "a": "Gado-gado", "hint": "Sayuran", "shorts": true},
-      {"q": "🍜 + 🐔", "a": "Mie Ayam", "hint": "Makanan"},
-      {"q": "🥚 + 🌶️", "a": "Telur Balado", "hint": "Lauk pedas"}
-    ]},
-    {"name": "Sulit", "kicker": "Yang ini bikin mikir,", "say": "Level sulit! Yang ini bikin mikir.", "questions": [
-      {"q": "⚽ + 🍲", "a": "Bakso", "hint": "Berkuah", "shorts": true},
-      {"q": "🍚 + 🟡", "a": "Nasi Kuning", "hint": "Makanan hajatan"},
-      {"q": "🧊 + 🥥", "a": "Es Kelapa Muda", "hint": "Minuman"},
-      {"q": "🥞 + 🍫", "a": "Martabak Manis", "hint": "Jajanan malam", "shorts": true}
-    ]}
+ "title": "Tebak Makanan Indonesia dari Emoji 🍢🍲🥞 Mudah, Sedang, Sulit",
+ "hello": "Halo, teman-teman!",
+ "subtitle": "12 makanan Indonesia, berapa yang bisa kamu tebak?",
+ "badge": "Kuis Makanan Nusantara",
+ "badge_emoji": "🍽️",
+ "cover": "🍢 + 🐔 = ❓",
+ "prompt_small": "Gabungan emoji ini jadi",
+ "prompt_big": "Makanan [Apa?]",
+ "outro_small": "Kamu bener berapa",
+ "outro_big": "Soal [Nih?]",
+ "intro": "Halo teman-teman! Siap tebak makanan Indonesia dari emoji? Ada tiga level, dari mudah sampai sulit. Jawab di kepala dulu ya!",
+ "outro": "Nah, kamu bisa tebak berapa soal? Tulis skormu di komentar, dan jangan lupa subscribe!",
+ "shorts_intro": "Tebak makanan Indonesia dari emoji! Empat soal, siap?",
+ "shorts_outro": "Kamu bener berapa soal? Tulis skormu di komentar, terus tantang temanmu!",
+ "countdown": 4,
+ "lines": {
+  "question": "Soal nomor {n}.",
+  "answer": "Jawabannya, {a}!"
+ },
+ "thumb": {
+  "emoji": "🍢 + 🐔 = ❓",
+  "text": "Tebak [Makanan?]"
+ },
+ "theme": {
+  "bg_top": "#FFF9F2",
+  "bg_bottom": "#FFE8D0",
+  "grid": "#F8E2CC",
+  "ink": "#1B1209",
+  "soft": "#7A5C45",
+  "blue1": "#F2620C",
+  "blue2": "#FFB27A",
+  "pill": "#F2620C",
+  "warn": "#E11D48",
+  "yellow": "#FFC83D",
+  "sph1": "#FFC38A",
+  "sph2": "#F2620C",
+  "glow": [
+   255,
+   170,
+   90
   ]
+ },
+ "levels": [
+  {
+   "name": "Mudah",
+   "kicker": "Pemanasan dulu,",
+   "say": "Level mudah! Pemanasan dulu ya.",
+   "questions": [
+    {
+     "q": "🐟 + 🔥",
+     "a": "Ikan Bakar",
+     "hint": "Lauk"
+    },
+    {
+     "q": "🍌 + 🍳",
+     "a": "Pisang Goreng",
+     "hint": "Jajanan",
+     "shorts": true
+    },
+    {
+     "q": "🍢 + 🐔",
+     "a": "Sate Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🧊 + 🍵",
+     "a": "Es Teh",
+     "hint": "Minuman"
+    }
+   ]
+  },
+  {
+   "name": "Sedang",
+   "kicker": "Mulai seru,",
+   "say": "Level sedang! Mulai seru nih.",
+   "questions": [
+    {
+     "q": "🍲 + 🐔",
+     "a": "Soto Ayam",
+     "hint": "Berkuah"
+    },
+    {
+     "q": "🥗 + 🥜",
+     "a": "Gado-gado",
+     "hint": "Sayuran",
+     "shorts": true
+    },
+    {
+     "q": "🍜 + 🐔",
+     "a": "Mie Ayam",
+     "hint": "Makanan"
+    },
+    {
+     "q": "🥚 + 🌶️",
+     "a": "Telur Balado",
+     "hint": "Lauk pedas"
+    }
+   ]
+  },
+  {
+   "name": "Sulit",
+   "kicker": "Yang ini bikin mikir,",
+   "say": "Level sulit! Yang ini bikin mikir.",
+   "questions": [
+    {
+     "q": "⚽ + 🍲",
+     "a": "Bakso",
+     "hint": "Berkuah",
+     "shorts": true
+    },
+    {
+     "q": "🍚 + 🟡",
+     "a": "Nasi Kuning",
+     "hint": "Makanan hajatan"
+    },
+    {
+     "q": "🧊 + 🥥",
+     "a": "Es Kelapa Muda",
+     "hint": "Minuman"
+    },
+    {
+     "q": "🥞 + 🍫",
+     "a": "Martabak Manis",
+     "hint": "Jajanan malam",
+     "shorts": true
+    }
+   ]
+  }
+ ],
+ "shorts_items": [
+  {
+   "title": "Mana yang [Sate?]",
+   "img_a": "img/makanan-1/sate.jpg",
+   "img_b": "img/makanan-1/nasigoreng_udang.jpg",
+   "answer": "a",
+   "a": "Sate",
+   "level": "Mudah",
+   "cd": 4,
+   "say_q": "Soal satu, level gampang! Mana yang sate? Atas atau bawah? Ayo cepat tebak!",
+   "say_a": "Sate! Yang atas dong, gampang kan?"
+  },
+  {
+   "title": "Mana yang [Bakso?]",
+   "img_a": "img/makanan-1/nasigoreng_merah.jpg",
+   "img_b": "img/makanan-1/bakso.jpg",
+   "answer": "b",
+   "a": "Bakso",
+   "level": "Sedang",
+   "cd": 4,
+   "say_q": "Soal dua! Sekarang mana yang bakso? Hayo, hati hati ya!",
+   "say_a": "Baksooo! Yang bawah! Tadi ada yang pilih atas?"
+  },
+  {
+   "title": "Mana [Pisang Goreng?]",
+   "img_a": "img/makanan-1/samosa.jpg",
+   "img_b": "img/makanan-1/pisanggoreng.jpg",
+   "answer": "b",
+   "a": "Pisang Goreng",
+   "level": "Sulit",
+   "cd": 4,
+   "say_q": "Soal tiga, mulai susah nih! Dua duanya gorengan, tapi mana yang pisang goreng?",
+   "say_a": "Pisang goreeeng! Yang bawah! Yang atas itu samosa!"
+  },
+  {
+   "title": "Mana [Es Cendol?]",
+   "img_a": "img/makanan-1/esmangga.jpg",
+   "img_b": "img/makanan-1/cendol.jpg",
+   "answer": "b",
+   "a": "Es Cendol",
+   "level": "Taruhan",
+   "taruhan": true,
+   "cd": 5,
+   "say_q": "Soal taruhan! Ini yang paling susah. Mana yang es cendol? Berani jawab?",
+   "say_a": "Es cendooool! Yang bawah! Kalau kamu benar, kamu hebat banget!"
+  }
+ ],
+ "outro_sub": "Tulis skormu di komentar!",
+ "outro_cta": "Subscribe buat kuis berikutnya",
+ "credits_img": {
+  "sate": {
+   "credit": "Foto: 5527002 / Pixabay",
+   "source": "https://pixabay.com/photos/goat-satay-satay-sate-cuisine-2377229/",
+   "license": "Pixabay Content License"
+  },
+  "nasigoreng_udang": {
+   "credit": "Foto: BuyMeACoffee / Pixabay",
+   "source": "https://pixabay.com/photos/food-fried-rice-thai-food-6940159/",
+   "license": "Pixabay Content License"
+  },
+  "bakso": {
+   "credit": "Foto: winarti67 / Pixabay",
+   "source": "https://pixabay.com/photos/meatballs-bakso-food-meal-dish-10035242/",
+   "license": "Pixabay Content License"
+  },
+  "nasigoreng_merah": {
+   "credit": "Foto: sharonang / Pixabay",
+   "source": "https://pixabay.com/photos/kimchi-fried-rice-fried-rice-rice-241051/",
+   "license": "Pixabay Content License"
+  },
+  "pisanggoreng": {
+   "credit": "Foto: ponce_photography / Pixabay",
+   "source": "https://pixabay.com/photos/banana-caramelized-food-sweet-1448901/",
+   "license": "Pixabay Content License"
+  },
+  "samosa": {
+   "credit": "Foto: darkness_s / Pixabay",
+   "source": "https://pixabay.com/photos/samosa-indian-fried-snack-tasty-8303211/",
+   "license": "Pixabay Content License"
+  },
+  "cendol": {
+   "credit": "Foto: cegoh / Pixabay",
+   "source": "https://pixabay.com/photos/cendol-dessert-cold-ice-singapore-837368/",
+   "license": "Pixabay Content License"
+  },
+  "esmangga": {
+   "credit": "Foto: sharonang / Pixabay",
+   "source": "https://pixabay.com/photos/cendol-chendol-sugar-gula-melaka-259753/",
+   "license": "Pixabay Content License"
+  }
+ }
 }

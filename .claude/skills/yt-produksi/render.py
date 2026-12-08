@@ -152,7 +152,8 @@ class Backdrop:
         for x in range(0, W, step): d.line([(x, 0), (x, H)], fill=g, width=1)
         for y in range(0, H, step): d.line([(0, y), (W, y)], fill=g, width=1)
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow); m = min(W, H)
-        for cx, cy, r, c in [(0.12, 0.05, 0.42, (120, 150, 255, 90)), (0.95, 0.55, 0.3, (140, 160, 255, 60)), (0.5, 1.02, 0.35, (150, 170, 255, 50))]:
+        gl = THEME.get("glow", (120, 150, 255))
+        for cx, cy, r, c in [(0.12, 0.05, 0.42, (*gl, 90)), (0.95, 0.55, 0.3, (*gl, 60)), (0.5, 1.02, 0.35, (*gl, 50))]:
             gd.ellipse([cx * W - r * m, cy * H - r * m, cx * W + r * m, cy * H + r * m], fill=c)
         base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(m * 0.12)))
         s.base = base
@@ -160,10 +161,10 @@ class Backdrop:
         s.deco = deco
         # (sprite, x, y, amplitudo, kecepatan, fase)
         s.items = [
-            (sphere(int(m * 0.30)), W * (0.86 if v else 0.9), H * (0.93 if v else 0.9), 14, 0.35, 0.0),
-            (sphere(int(m * 0.19)), W * (1.0 if v else 0.985), H * (0.84 if v else 0.74), 18, 0.45, 1.3),
-            (sphere(int(m * 0.12)), W * 0.97, H * (0.08 if v else 0.12), 10, 0.6, 2.1),
-            (sphere(int(m * 0.09)), W * 0.0, H * (0.3 if v else 0.45), 12, 0.5, 0.7),
+            (sphere(int(m * 0.30), THEME.get("sph1", "#9DB8FF"), THEME.get("sph2", "#2F62F0")), W * (0.86 if v else 0.9), H * (0.93 if v else 0.9), 14, 0.35, 0.0),
+            (sphere(int(m * 0.19), THEME.get("sph1", "#9DB8FF"), THEME.get("sph2", "#2F62F0")), W * (1.0 if v else 0.985), H * (0.84 if v else 0.74), 18, 0.45, 1.3),
+            (sphere(int(m * 0.12), THEME.get("sph1", "#9DB8FF"), THEME.get("sph2", "#2F62F0")), W * 0.97, H * (0.08 if v else 0.12), 10, 0.6, 2.1),
+            (sphere(int(m * 0.09), THEME.get("sph1", "#9DB8FF"), THEME.get("sph2", "#2F62F0")), W * 0.0, H * (0.3 if v else 0.45), 12, 0.5, 0.7),
             (sphere(int(m * 0.05), "#FFE38A", "#F5B400"), W * (0.06 if v else 0.05), H * (0.9 if v else 0.86), 8, 0.7, 1.0),
             (capsule(int(m * 0.16), int(m * 0.045), THEME["blue1"], 35), W * 0.02, H * (0.42 if v else 0.6), 10, 0.4, 2.5),
             (capsule(int(m * 0.11), int(m * 0.045), THEME["warn"], -35), W * 0.03, H * (0.38 if v else 0.53), 10, 0.4, 2.5),
@@ -410,7 +411,7 @@ def asset(name):
 def mix_audio(scenes, out):
     total = sum(s.dur for s in scenes)
     mix = np.zeros(int(total * SR) + SR, np.float32); vmask = np.zeros_like(mix)
-    sfx = {k: asset(k) for k in ("tick", "ding", "whoosh", "pop")}
+    sfx = {k: asset(k) for k in ("tick", "ding", "whoosh", "pop", "yay", "drum", "hit")}
     t = 0.0
     for s in scenes:
         for (tt, kind, data, gain) in s.events:
@@ -460,6 +461,9 @@ def _trim(a, lead=0.06, tail=0.12):
     return a[max(0, int((idx[0] * 0.01 - lead) * SR)): int((idx[-1] * 0.01 + 0.01 + tail) * SR)]
 
 def build_scenes(q, W, H, voice, only=None, clip=False):
+    if only and q.get("shorts_items"):
+        import shorts_kuis
+        return shorts_kuis.build(sys.modules[__name__], q, W, H, voice)
     import tts
     work_tmp = os.path.join(os.path.expanduser("~/.claude/youtube/cache"), "tmp.wav")
     lines = q.get("lines", {})
@@ -534,7 +538,7 @@ def thumbnail(q, out):
 def main():
     a = sys.argv[1:]
     if not a or not os.path.exists(a[0]): print(__doc__); sys.exit(1)
-    src = a[0]; q = json.load(open(src, encoding="utf-8")); THEME.update(q.get("theme", {}))
+    src = a[0]; q = json.load(open(src, encoding="utf-8")); q["_dir"] = os.path.dirname(os.path.abspath(src)); THEME.update(q.get("theme", {}))
     base = os.path.splitext(src)[0]; voice = "--no-voice" not in a
     if "--preview" in a:
         cd = int(q.get("countdown", 5)); lv = q["levels"][0]; it = lv["questions"][0]
